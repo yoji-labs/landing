@@ -7,10 +7,10 @@ test("start project chooser links to both subflows", async ({ page }) => {
     page.getByRole("heading", { name: "Start your project here." }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Book a Call" }),
+    page.getByRole("link", { name: "Book a call" }),
   ).toHaveAttribute("href", "/start-a-project/book");
   await expect(
-    page.getByRole("link", { name: "Send Project Details" }),
+    page.getByRole("link", { name: "Send project details" }),
   ).toHaveAttribute("href", "/start-a-project/intake");
 });
 
@@ -43,25 +43,16 @@ test("project intake form reaches success state and exposes the follow-up action
   await page.getByRole("button", { name: "Send project details" }).click();
 
   await expect(page.getByText("Details received")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Book a Call" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Book a call" })).toHaveAttribute(
     "href",
     "/start-a-project/book",
   );
-  await expect(page.getByRole("link", { name: "Explore Our Work" })).toHaveAttribute(
-    "href",
-    "/demos",
-  );
-  await expect(page.getByRole("link", { name: "View Services" })).toHaveAttribute(
-    "href",
-    "/#services",
-  );
+  await expect(page.getByRole("link", { name: "See our work" })).toHaveAttribute("href", "/work");
 });
 
-test("concept demo cards pre-fill the intake project type", async ({ page }) => {
-  await page.goto("/start-a-project/intake?interest=operations-dashboard");
-  await expect(page.getByLabel("What kind of project is this?")).toHaveValue(
-    "operations-dashboard",
-  );
+test("interest links pre-fill the intake project type", async ({ page }) => {
+  await page.goto("/start-a-project/intake?interest=custom-software");
+  await expect(page.getByLabel("What kind of project is this?")).toHaveValue("custom-software");
 });
 
 test("api routes reject bot-fast submissions and never 500 without keys", async ({ request }) => {
