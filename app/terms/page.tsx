@@ -1,19 +1,29 @@
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { LandingHeader } from "@/components/landing/LandingHeader";
-import { LegalPlaceholder } from "@/components/routes/LegalPlaceholder";
+import { LegalDocument } from "@/components/routes/LegalDocument";
+import { PageShell } from "@/components/site/PageShell";
+import { termsLastUpdated, termsSections } from "@/content/legal/terms";
+import { buildPageMetadata } from "@/lib/metadata";
+
+export const metadata = buildPageMetadata({
+  title: "Terms of Service",
+  description: "The terms for using the YojiLabs website and Drop Your Pantry. Draft pending review.",
+  path: "/terms",
+  noIndex: true,
+});
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <LandingHeader />
-      <main>
-        <LegalPlaceholder
-          eyebrow="Terms"
-          title="Terms are being prepared."
-          description="This placeholder page keeps the footer link structure intact while the full terms content is still being drafted for production."
-        />
-      </main>
-      <LandingFooter />
-    </div>
+    <PageShell>
+      <LegalDocument
+        title="Terms of Service"
+        lastUpdated={termsLastUpdated}
+        intro={
+          <p>
+            Plain-language terms for using our website and Drop Your Pantry. Forecasts help you decide; you stay in
+            charge of what you order.
+          </p>
+        }
+        sections={termsSections}
+      />
+    </PageShell>
   );
 }
