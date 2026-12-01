@@ -21,13 +21,13 @@ test("home leads with the brand, then features Drop Your Pantry", async ({ page 
   await expect(page.getByRole("heading", { name: "Tell us what’s slowing your team down." })).toBeVisible();
 });
 
-test("product preview is labelled illustrative and shows no fake nav items", async ({ page }) => {
+test("featured product shows a real screenshot captioned as sample data", async ({ page }) => {
   await page.goto("/");
-  const preview = page.getByTestId("product-preview-surface").first();
-  await expect(preview).toContainText("Illustrative mockup");
-  await expect(preview).toContainText("Forecast");
-  await expect(preview).not.toContainText("Reservations");
-  await expect(preview).not.toContainText("Sysco");
+  const shot = page.locator("#drop-your-pantry").getByTestId("product-screenshot");
+  await expect(shot).toHaveCount(1);
+  await expect(shot.getByRole("img", { name: /inventory watchlist/ })).toBeVisible();
+  await expect(shot).toContainText("Sample data");
+  await expect(page.getByTestId("product-preview-surface")).toHaveCount(0);
 });
 
 test("product name is consistent across the site", async ({ page }) => {

@@ -72,3 +72,15 @@ test("backtest request form submits with the pilot interest", async ({ page }) =
 
   await expect(page.getByText("Backtest request received")).toBeVisible();
 });
+
+test("each product step shows a real screenshot that loads", async ({ page }) => {
+  await page.goto("/pantry");
+  const shots = page.locator("#how-it-works").getByTestId("product-screenshot");
+  await expect(shots).toHaveCount(4);
+  for (const shot of await shots.all()) {
+    await expect(shot).toContainText("Sample data");
+    const img = shot.getByRole("img");
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((node) => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+});

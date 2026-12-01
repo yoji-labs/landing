@@ -7,33 +7,43 @@ export interface PantryScreenSlot {
   /** Drop a real screenshot at this path, then flip `ready` to true. */
   readonly src: `/pantry/screens/${string}.png`;
   readonly ready: boolean;
+  readonly width: number;
+  readonly height: number;
   readonly alt: string;
 }
 
 /**
- * Real product screenshots replace the illustrative mockups one by one.
- * Expected size: 2400 x 1600 PNG (3:2), light theme, sample data only.
+ * Real product screenshots (sample "Downtown Kitchen" data). Cropped to the main content area,
+ * 1600px wide, palette-quantized. Set `ready: false` to fall back to the illustrative mock.
  */
 export const pantryScreens = {
   dashboard: {
     src: "/pantry/screens/dashboard.png",
-    ready: false,
-    alt: `${PRODUCT_NAME} overview showing low-stock items and today’s draft orders`,
+    ready: true,
+    width: 1600,
+    height: 1004,
+    alt: `${PRODUCT_NAME} inventory watchlist showing on-hand quantity, par level, days of runway, and reorder status for each item`,
   },
   forecast: {
     src: "/pantry/screens/forecast.png",
-    ready: false,
-    alt: `${PRODUCT_NAME} item forecast for the coming week`,
+    ready: true,
+    width: 1600,
+    height: 1092,
+    alt: `${PRODUCT_NAME} chart of forecast against actual daily revenue, and forecast error falling over twelve weeks`,
   },
   order: {
     src: "/pantry/screens/suggested-order.png",
-    ready: false,
-    alt: `${PRODUCT_NAME} suggested purchase order grouped by supplier`,
+    ready: true,
+    width: 1600,
+    height: 1182,
+    alt: `${PRODUCT_NAME} recommended order grouped by supplier, with adjustable quantities and an order total`,
   },
   variance: {
     src: "/pantry/screens/variance.png",
-    ready: false,
-    alt: `${PRODUCT_NAME} cost and variance report`,
+    ready: true,
+    width: 1600,
+    height: 879,
+    alt: `${PRODUCT_NAME} variance alerts for waste spikes, cost changes, and over- and under-orders, with root causes`,
   },
 } as const satisfies Record<string, PantryScreenSlot>;
 

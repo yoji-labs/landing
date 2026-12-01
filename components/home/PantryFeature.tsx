@@ -47,6 +47,7 @@ export function PantryFeature() {
         <ScreenSlot
           slot={pantryScreens.dashboard}
           className="min-w-0 xl:-mr-14"
+          tone="dark"
           fallback={<ProductPreview tone="dark" />}
         />
       </div>

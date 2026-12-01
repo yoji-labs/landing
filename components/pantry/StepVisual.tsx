@@ -1,5 +1,6 @@
 import { MiniBarChart, MiniLineChart, StatusMeter } from "@/components/landing/DemoCharts";
-import { pantryMockData, type PantryStep } from "@/content/pantry-content";
+import { ScreenSlot } from "@/components/pantry/ScreenSlot";
+import { pantryMockData, pantryScreens, type PantryStep } from "@/content/pantry-content";
 
 function Frame({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -13,8 +14,19 @@ function Frame({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-/** Small illustrative visual for each step of the product flow. Sample data only. */
+const stepScreens = {
+  forecast: pantryScreens.forecast,
+  par: pantryScreens.dashboard,
+  order: pantryScreens.order,
+  variance: pantryScreens.variance,
+} as const;
+
+/** Real screenshot for each step of the product flow, falling back to the illustrative mock. */
 export function StepVisual({ id }: { id: PantryStep["id"] }) {
+  return <ScreenSlot slot={stepScreens[id]} fallback={<StepMock id={id} />} />;
+}
+
+function StepMock({ id }: { id: PantryStep["id"] }) {
   const data = pantryMockData;
 
   if (id === "forecast") {

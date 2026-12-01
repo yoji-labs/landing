@@ -69,7 +69,8 @@ export default function WorkPage() {
           <ScreenSlot
             slot={pantryScreens.dashboard}
             className="min-w-0 xl:-mr-14"
-            fallback={<ProductPreview tone="dark" />}
+            tone="dark"
+          fallback={<ProductPreview tone="dark" />}
           />
         </div>
       </section>
