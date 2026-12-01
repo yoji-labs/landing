@@ -9,8 +9,8 @@ export function StartProjectChoice() {
     <section className="container-shell py-14 lg:py-18">
       <div className="mx-auto max-w-5xl space-y-10">
         <div className="space-y-5">
-          <SectionEyebrow>Start a Project</SectionEyebrow>
-          <h1 className="max-w-full text-[2.5rem] sm:max-w-[12ch] sm:text-6xl">
+          <SectionEyebrow>Start a project</SectionEyebrow>
+          <h1 className="display-lg max-w-[14ch]">
             {startProject.title}
           </h1>
           <p className="prose-measure text-lg leading-8 text-text-muted">
@@ -20,10 +20,7 @@ export function StartProjectChoice() {
 
         <div className="grid gap-5 lg:grid-cols-2">
           <article className="card-surface min-w-0 px-6 py-7 sm:px-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-muted">
-              Highest-intent path
-            </p>
-            <h2 className="mt-5 text-3xl">{sharedLabels.bookCall}</h2>
+            <h2 className="text-3xl">{sharedLabels.bookCall}</h2>
             <p className="mt-4 text-base leading-8 text-text-muted">
               Book a short call first if you want to talk through the scope live
               and leave the session with a clearer next step.
@@ -37,10 +34,7 @@ export function StartProjectChoice() {
           </article>
 
           <article className="card-surface min-w-0 px-6 py-7 sm:px-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-muted">
-              Prep-first path
-            </p>
-            <h2 className="mt-5 text-3xl">{sharedLabels.sendProjectDetails}</h2>
+            <h2 className="text-3xl">{sharedLabels.sendProjectDetails}</h2>
             <p className="mt-4 text-base leading-8 text-text-muted">
               Send the essentials first if you want the follow-up conversation to
               start with context, requirements, and rough constraints already in hand.

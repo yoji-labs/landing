@@ -11,33 +11,32 @@ export type MaybeAbsoluteUrl = AbsoluteUrl | null;
 export type InternalRoute =
   | "/"
   | "/contact"
-  | "/demos"
+  | "/work"
+  | "/pantry"
+  | "/pantry/how-it-works"
+  | "/pantry/backtest"
   | "/privacy"
   | "/terms"
   | "/start-a-project"
   | "/start-a-project/book"
   | "/start-a-project/intake"
-  | `/start-a-project/intake?interest=${string}`
-  | `/demos/${DemoId}`;
+  | `/start-a-project/intake?interest=${string}`;
 
-export type AnchorRoute = "/#services" | "/#demos" | "/#about" | "/#contact";
+export type AnchorRoute =
+  | "/#drop-your-pantry"
+  | "/#custom-software"
+  | "/#how-we-work"
+  | "/pantry#how-it-works"
+  | "/pantry#faq";
 
 export type InternalHref = InternalRoute | AnchorRoute;
 
 export type SiteHref = InternalHref | AbsoluteUrl;
 
-export type DemoId =
-  | "kitchen-inventory"
-  | "bookings-website"
-  | "operations-dashboard";
-
-/**
- * Demo tiers, matched to what actually exists:
- * - "interactive-preview": a real product, shown as a guided walkthrough with sample data.
- * - "concept": scoped but not built; the card invites a conversation, never an app link.
- * - "live": reserved for a future self-serve product that anonymous visitors can open.
- */
-export type DemoTier = "interactive-preview" | "concept" | "live";
+export interface ChartPoint {
+  readonly label: string;
+  readonly value: number;
+}
 
 export type MockSubmissionState = "success" | "error";
 
@@ -99,7 +98,7 @@ export interface LinkDefinition {
 }
 
 export interface HeaderNavItem extends LinkDefinition {
-  readonly id: "work" | "services" | "about" | "contact";
+  readonly id: "pantry" | "work" | "how-we-work" | "contact";
 }
 
 export interface ServiceCardContent {
@@ -111,132 +110,8 @@ export interface ServiceCardContent {
 
 export interface ProcessStepContent {
   readonly id: "discover" | "prototype" | "build" | "improve";
-  readonly stepNumber: string;
   readonly title: string;
   readonly description: string;
-}
-
-export interface DemoMetric {
-  readonly label: string;
-  readonly value: string;
-  readonly context?: string;
-  readonly trend: "up" | "down" | "neutral";
-  readonly delta: string;
-}
-
-export interface DemoListItem {
-  readonly label: string;
-  readonly value: string;
-  readonly detail?: string;
-}
-
-export interface DemoPanel {
-  readonly title: string;
-  readonly items: readonly DemoListItem[];
-}
-
-export interface DemoChartPoint {
-  readonly label: string;
-  readonly value: number;
-}
-
-export interface DemoHeroPreview {
-  readonly appName: string;
-  readonly heading: string;
-  readonly summary: string;
-  readonly metrics: readonly DemoMetric[];
-  readonly chartTitle: string;
-  readonly chartSeries: readonly DemoChartPoint[];
-  readonly sideListTitle: string;
-  readonly sideListItems: readonly DemoListItem[];
-  readonly lowerPanels: readonly DemoPanel[];
-}
-
-export interface DemoPreviewCardContent {
-  readonly title: string;
-  readonly useCase: string;
-  readonly outcome: string;
-}
-
-export interface DemoRouteCardContent {
-  readonly summary: string;
-  readonly highlights: readonly string[];
-  readonly availabilityNote: string;
-}
-
-export type DemoLink =
-  | {
-      readonly kind: "internal";
-      readonly href: InternalHref;
-    }
-  | {
-      readonly kind: "external";
-      readonly href: AbsoluteUrl;
-    };
-
-export interface DemoDestination {
-  readonly tier: DemoTier;
-  readonly availabilityLabel: string;
-  readonly link: DemoLink | null;
-  readonly linkLabel: string;
-}
-
-export interface DemoExperience {
-  readonly id: DemoId;
-  readonly title: string;
-  readonly shortLabel: string;
-  readonly category: string;
-  readonly heroTabLabel: string;
-  readonly heroCaption: string;
-  readonly destination: DemoDestination;
-  readonly previewCard: DemoPreviewCardContent;
-  readonly routeCard: DemoRouteCardContent;
-  readonly heroPreview: DemoHeroPreview;
-}
-
-export interface HomeHeroContent {
-  readonly eyebrow: string;
-  readonly title: string;
-  readonly body: string;
-  readonly primaryCta: LinkDefinition;
-  readonly secondaryCta: LinkDefinition;
-  readonly demoOrder: readonly DemoId[];
-}
-
-export interface ServicesSectionContent {
-  readonly eyebrow: string;
-  readonly title: string;
-  readonly intro: string;
-  readonly cards: readonly ServiceCardContent[];
-}
-
-export interface DemosPreviewSectionContent {
-  readonly eyebrow: string;
-  readonly title: string;
-  readonly intro: string;
-  readonly tierNote?: string;
-  readonly demoOrder: readonly DemoId[];
-  readonly cta: LinkDefinition;
-}
-
-export interface AboutContactSectionContent {
-  readonly eyebrow: string;
-  readonly title: string;
-  readonly description: string;
-  readonly responseNote: string;
-  readonly process: readonly ProcessStepContent[];
-  readonly contact: {
-    readonly email: string;
-    readonly formTitle: string;
-    readonly formDescription: string;
-  };
-}
-
-export interface FinalCtaContent {
-  readonly title: string;
-  readonly description: string;
-  readonly primaryCta: LinkDefinition;
-  readonly secondaryCta?: LinkDefinition;
 }
 
 export interface FooterLinkGroup {
@@ -259,53 +134,77 @@ export interface StartProjectRouteContent {
   readonly secondaryAction: LinkDefinition;
 }
 
-export interface DemosRouteContent {
-  readonly title: string;
-  readonly description: string;
-  readonly demoOrder: readonly DemoId[];
-}
-
 export interface SharedRouteLabels {
   readonly bookCall: string;
   readonly sendProjectDetails: string;
-  readonly exploreDemos: string;
-  readonly viewServices: string;
+  readonly seeWork: string;
+  readonly seePantry: string;
+}
+
+export interface HomeContent {
+  readonly hero: {
+    readonly title: string;
+    readonly body: string;
+    readonly primaryCta: LinkDefinition;
+    readonly secondaryCta: LinkDefinition;
+  };
+  readonly pantryFeature: {
+    readonly label: string;
+    readonly title: string;
+    readonly body: string;
+    readonly points: readonly { readonly title: string; readonly body: string }[];
+    readonly primaryCta: LinkDefinition;
+    readonly secondaryCta: LinkDefinition;
+  };
+  readonly customSoftware: {
+    readonly label: string;
+    readonly title: string;
+    readonly intro: string;
+    readonly cards: readonly ServiceCardContent[];
+    readonly cta: LinkDefinition;
+  };
+  readonly howWeWork: {
+    readonly label: string;
+    readonly title: string;
+    readonly description: string;
+    readonly process: readonly ProcessStepContent[];
+  };
+  readonly contact: {
+    readonly title: string;
+    readonly description: string;
+    readonly email: string;
+    readonly responseNote: string;
+    readonly formTitle: string;
+    readonly formDescription: string;
+    readonly primaryCta: LinkDefinition;
+    readonly secondaryCta: LinkDefinition;
+  };
 }
 
 export interface LandingSiteContent {
   readonly routeMap: {
     readonly home: InternalRoute;
     readonly contact: InternalRoute;
-    readonly demos: InternalRoute;
+    readonly work: InternalRoute;
+    readonly pantry: InternalRoute;
+    readonly pantryHowItWorks: InternalRoute;
+    readonly pantryBacktest: InternalRoute;
     readonly privacy: InternalRoute;
     readonly terms: InternalRoute;
     readonly startProject: InternalRoute;
     readonly startProjectBook: InternalRoute;
     readonly startProjectIntake: InternalRoute;
-    readonly servicesAnchor: AnchorRoute;
-    readonly demosAnchor: AnchorRoute;
-    readonly aboutAnchor: AnchorRoute;
-  };
-  readonly externalReferences: {
-    readonly pantryApp: AbsoluteUrl;
-    readonly kitchenInventoryDemo: AbsoluteUrl;
-    readonly bookingsWebsiteDemo: MaybeAbsoluteUrl;
-    readonly operationsDashboardDemo: MaybeAbsoluteUrl;
+    readonly pantryAnchor: AnchorRoute;
+    readonly customSoftwareAnchor: AnchorRoute;
+    readonly howWeWorkAnchor: AnchorRoute;
   };
   readonly navigation: {
     readonly header: readonly HeaderNavItem[];
     readonly primaryCta: LinkDefinition;
   };
   readonly sharedLabels: SharedRouteLabels;
-  readonly home: {
-    readonly hero: HomeHeroContent;
-    readonly services: ServicesSectionContent;
-    readonly demosPreview: DemosPreviewSectionContent;
-    readonly aboutContact: AboutContactSectionContent;
-    readonly finalCta: FinalCtaContent;
-  };
+  readonly home: HomeContent;
   readonly startProject: StartProjectRouteContent;
-  readonly demosRoute: DemosRouteContent;
   readonly footer: FooterContent;
 }
 

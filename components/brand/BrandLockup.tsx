@@ -4,6 +4,7 @@ interface BrandLockupProps {
   size?: "sm" | "md" | "lg";
   className?: string;
   priority?: boolean;
+  tone?: "light" | "dark";
 }
 
 function joinClasses(...values: Array<string | undefined | false>) {
@@ -32,6 +33,7 @@ export function BrandLockup({
   size = "md",
   className,
   priority = false,
+  tone = "light",
 }: BrandLockupProps) {
   void priority;
   const config = sizeMap[size];
@@ -47,7 +49,8 @@ export function BrandLockup({
       />
       <span
         className={joinClasses(
-          "font-medium uppercase leading-none text-text-strong",
+          "font-medium uppercase leading-none",
+          tone === "dark" ? "text-ink-text" : "text-text-strong",
           config.wordmark,
         )}
         aria-label="YojiLabs"

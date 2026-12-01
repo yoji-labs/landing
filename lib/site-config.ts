@@ -5,9 +5,9 @@ export const siteConfig = {
   name: "YojiLabs",
   titleTemplate: "%s | YojiLabs",
   description:
-    "Custom software, automation, and internal tools built around real business workflows.",
+    "Operations software for restaurants and small businesses. Makers of Drop Your Pantry, plus custom software built around real workflows.",
   contactEmail: "hello@yojilabs.com",
-  tagline: "Custom software and automation studio",
+  tagline: "Operations software for restaurants and small businesses",
   socialProfiles: ["https://github.com/yoji-labs"],
   deploymentStage: seoEnv.deploymentStage,
   allowIndexing: seoEnv.allowIndexing,

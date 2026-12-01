@@ -1,15 +1,17 @@
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { LandingHeader } from "@/components/landing/LandingHeader";
 import { ContactRouteShell } from "@/components/routes/ContactRouteShell";
+import { PageShell } from "@/components/site/PageShell";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export default function ContactPage() {
+export const metadata = buildPageMetadata({
+  title: "Contact",
+  description: "Contact YojiLabs about Drop Your Pantry or a custom software project. We typically reply within 1–2 business days.",
+  path: "/contact",
+});
+
+export default function Page() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <LandingHeader />
-      <main>
-        <ContactRouteShell />
-      </main>
-      <LandingFooter />
-    </div>
+    <PageShell>
+      <ContactRouteShell />
+    </PageShell>
   );
 }

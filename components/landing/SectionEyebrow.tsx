@@ -6,7 +6,7 @@ interface SectionEyebrowProps {
 
 export function SectionEyebrow({ children }: SectionEyebrowProps) {
   return (
-    <p className="inline-flex items-center text-[0.78rem] font-semibold uppercase tracking-[0.24em] text-accent">
+    <p className="label inline-flex items-center">
       <span>{children}</span>
     </p>
   );

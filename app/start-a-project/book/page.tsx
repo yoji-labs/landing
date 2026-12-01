@@ -1,15 +1,17 @@
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { LandingHeader } from "@/components/landing/LandingHeader";
 import { BookCallRouteShell } from "@/components/routes/BookCallRouteShell";
+import { PageShell } from "@/components/site/PageShell";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export default function StartProjectBookPage() {
+export const metadata = buildPageMetadata({
+  title: "Book a call",
+  description: "Set up a 30-minute call with YojiLabs about Drop Your Pantry or a custom software project.",
+  path: "/start-a-project/book",
+});
+
+export default function Page() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <LandingHeader />
-      <main>
-        <BookCallRouteShell />
-      </main>
-      <LandingFooter />
-    </div>
+    <PageShell>
+      <BookCallRouteShell />
+    </PageShell>
   );
 }

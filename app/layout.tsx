@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
@@ -40,13 +39,6 @@ const inter = localFont({
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  variable: "--font-editorial",
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.urls.siteUrl),
   title: {
@@ -60,15 +52,13 @@ export const metadata: Metadata = {
     "internal tools",
     "operations systems",
     "restaurant inventory software",
+    "restaurant demand forecasting",
+    "Drop Your Pantry",
     "software agency",
   ],
   description: siteConfig.description,
-  alternates: {
-    canonical: siteConfig.urls.canonicalUrl,
-  },
   openGraph: {
     type: "website",
-    url: siteConfig.urls.canonicalUrl,
     title: siteConfig.name,
     description: siteConfig.description,
     siteName: siteConfig.name,
@@ -98,7 +88,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${satoshi.variable} ${inter.variable} ${sourceSerif.variable} h-full antialiased`}
+      className={`${satoshi.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <OrganizationJsonLd />

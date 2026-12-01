@@ -9,10 +9,10 @@ interface RailSection {
 }
 
 const sections: readonly RailSection[] = [
-  { id: "home", step: "01", label: "Home" },
-  { id: "services", step: "02", label: "Systems" },
-  { id: "demos", step: "03", label: "Demos" },
-  { id: "about", step: "04", label: "About" },
+  { id: "home", step: "1", label: "Home" },
+  { id: "drop-your-pantry", step: "2", label: "Product" },
+  { id: "custom-software", step: "3", label: "Custom" },
+  { id: "how-we-work", step: "4", label: "Process" },
 ];
 
 export function SectionProgressRail() {
@@ -77,16 +77,16 @@ export function SectionProgressRail() {
   return (
     <nav
       aria-label="Homepage sections"
-      className="pointer-events-none fixed -left-1 top-1/2 z-30 hidden -translate-y-1/2 xl:block 2xl:left-0"
+      className="pointer-events-none fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 min-[1600px]:block"
     >
-      <div className="pointer-events-auto relative w-[7.5rem] pl-4">
-        <span className="absolute left-[1.05rem] top-6 h-[calc(100%-3rem)] w-px bg-border/60" />
+      <div className="pointer-events-auto relative w-[8.5rem] rounded-2xl border border-border/70 bg-paper/92 py-2 pl-1.5 pr-2 shadow-[0_12px_32px_rgba(48,24,10,0.08)] backdrop-blur">
+        <span className="absolute left-[1.15rem] top-6 h-[calc(100%-3rem)] w-px bg-border/60" />
         <span
-          className="absolute left-[1.05rem] top-6 w-px rounded-full bg-accent/80 transition-[height] duration-[var(--motion-standard)] ease-[var(--ease-enter)]"
+          className="absolute left-[1.15rem] top-6 w-px rounded-full bg-accent/80 transition-[height] duration-[var(--motion-standard)] ease-[var(--ease-enter)]"
           style={{ height: progressHeight }}
         />
 
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-1">
           {sections.map((section) => {
             const isActive = activeId === section.id;
 
@@ -97,8 +97,8 @@ export function SectionProgressRail() {
                 aria-current={isActive ? "location" : undefined}
                 className={`group relative flex min-h-10 items-center gap-2 rounded-full px-2.5 py-2 text-left transition-all duration-[var(--motion-standard)] ease-[var(--ease-enter)] focus-visible:outline-offset-2 ${
                   isActive
-                    ? "bg-[rgba(252,247,238,0.96)] text-text-strong shadow-[0_12px_32px_rgba(48,24,10,0.08)]"
-                    : "text-text-muted hover:bg-[rgba(252,247,238,0.82)] hover:text-text-strong focus-visible:bg-[rgba(252,247,238,0.82)] focus-visible:text-text-strong"
+                    ? "bg-surface-soft text-text-strong"
+                    : "text-text-muted hover:text-text-strong focus-visible:text-text-strong"
                 }`}
               >
                 <span
@@ -117,13 +117,13 @@ export function SectionProgressRail() {
 
                 <span className="flex items-center gap-2.5">
                   <span
-                    className={`text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors duration-[var(--motion-standard)] ${
+                    className={`text-xs font-semibold tabular-nums transition-colors duration-[var(--motion-standard)] ${
                       isActive ? "text-accent" : "text-text-muted group-hover:text-accent group-focus-visible:text-accent"
                     }`}
                   >
                     {section.step}
                   </span>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.12em]">
+                  <span className="text-xs font-medium">
                     {section.label}
                   </span>
                 </span>

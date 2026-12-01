@@ -12,6 +12,17 @@
   --border: #e1c596;
   --accent: #d35f39;
   --accent-warm: #e9a342;
+  --accent-strong: #b84a27;
+  --ink: #22160d;
+  --ink-soft: #33231a;
+  --ink-line: rgba(246, 236, 215, 0.14);
+  --ink-text: #f6ecd7;
+  --ink-muted: #c9b8a0;
+  --herb: #5e6f53;
+  --herb-soft: #e6ecdc;
+  --paper: #fffdf8;
+  --todo: #8a5a00;
+  --todo-bg: #fff3c9;
   --shadow-soft: 0 18px 40px rgba(39, 29, 22, 0.08);
   --shadow-card: 0 10px 24px rgba(39, 29, 22, 0.055);
   --space-1: 0.25rem;
@@ -42,7 +53,6 @@
   --motif-wash-warm: linear-gradient(180deg, rgba(249, 221, 188, 0.56), rgba(237, 150, 102, 0.22));
   --motif-wash-cta: linear-gradient(180deg, rgba(244, 188, 133, 0.5), rgba(211, 95, 57, 0.22));
   --font-display-family: var(--font-display), "Helvetica Neue", Arial, sans-serif;
-  --font-editorial-family: var(--font-editorial), Georgia, serif;
   --font-body-family: var(--font-body), Arial, sans-serif;
 }
 
@@ -58,6 +68,14 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-warm: var(--accent-warm);
+  --color-accent-strong: var(--accent-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-text: var(--ink-text);
+  --color-ink-muted: var(--ink-muted);
+  --color-herb: var(--herb);
+  --color-herb-soft: var(--herb-soft);
+  --color-paper: var(--paper);
   --color-text-muted: var(--text-muted);
   --font-sans: var(--font-body-family);
   --font-display: var(--font-display-family);
@@ -133,9 +151,10 @@
   h6 {
     color: var(--text-strong);
     font-family: var(--font-display-family);
-    font-weight: 550;
+    font-weight: 700;
     letter-spacing: -0.035em;
     line-height: 1.02;
+    text-wrap: balance;
   }
 
   p,
@@ -221,11 +240,186 @@
     font-family: var(--font-display-family);
   }
 
-  .editorial-headline {
-    font-family: var(--font-editorial-family);
-    font-weight: 500;
-    letter-spacing: -0.026em;
-    line-height: 0.965;
+  /* Display scale: Satoshi set tight; sizes step down by ~1.6x per level. */
+  .editorial-headline,
+  .display-md {
+    font-family: var(--font-display-family);
+    font-weight: 700;
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .display-lg {
+    font-family: var(--font-display-family);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5rem);
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+
+  .display-xl {
+    font-family: var(--font-display-family);
+    font-weight: 700;
+    font-size: clamp(3.1rem, 1.4rem + 7.4vw, 8rem);
+    letter-spacing: -0.052em;
+    line-height: 0.9;
+  }
+
+  .lede {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 36rem;
+  }
+
+  .label {
+    font-family: var(--font-body-family);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--accent);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.375rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color var(--motion-fast) var(--ease-standard),
+      border-color var(--motion-fast) var(--ease-standard),
+      color var(--motion-fast) var(--ease-standard);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-strong);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--text-strong);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-on-ink {
+    border: 1px solid rgba(246, 236, 215, 0.32);
+    color: var(--ink-text);
+  }
+
+  .btn-on-ink:hover {
+    border-color: var(--accent-warm);
+    color: var(--accent-warm);
+  }
+
+  .text-link {
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .text-link:hover {
+    color: var(--accent-strong);
+  }
+
+  .band-ink {
+    background: var(--ink);
+    color: var(--ink-text);
+  }
+
+  .band-ink :is(h1, h2, h3, h4) {
+    color: var(--ink-text);
+  }
+
+  .band-ink ::selection {
+    background: rgba(233, 163, 66, 0.4);
+    color: #fff;
+  }
+
+  .band-oat {
+    background: linear-gradient(180deg, #f6ecd9 0%, var(--bg-warm) 100%);
+  }
+
+  /* Owner-facing placeholder: visible on purpose until real content replaces it. */
+  .todo-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px dashed #c99a2e;
+    border-radius: 0.375rem;
+    background: var(--todo-bg);
+    padding: 0.125rem 0.5rem;
+    font-family: var(--font-body-family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.5;
+    color: var(--todo);
+  }
+
+  /* Thermal-printed kitchen ticket: the visual vocabulary of the pass. */
+  .ticket {
+    position: relative;
+    background: var(--paper);
+    color: #2a211a;
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    box-shadow: 0 1px 0 rgba(39, 29, 22, 0.06), 0 24px 60px rgba(20, 12, 6, 0.28);
+  }
+
+  .ticket::before,
+  .ticket::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background-size: 10px 10px;
+    background-repeat: repeat-x;
+  }
+
+  .ticket::before {
+    top: -9px;
+    background-image: linear-gradient(to bottom right, transparent 50%, var(--paper) 50%),
+      linear-gradient(to bottom left, transparent 50%, var(--paper) 50%);
+  }
+
+  .ticket::after {
+    bottom: -9px;
+    background-image: linear-gradient(to top right, transparent 50%, var(--paper) 50%),
+      linear-gradient(to top left, transparent 50%, var(--paper) 50%);
+  }
+
+  .ruled-grid {
+    display: grid;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+  }
+
+  .ruled-grid > * {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
   }
 
   .body-text {

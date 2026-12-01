@@ -52,7 +52,7 @@ export default async function OpenGraphImage() {
               maxWidth: 960,
             }}
           >
-            Custom software and automation for businesses that want to operate better.
+            Operations software for restaurants and small businesses. Makers of Drop Your Pantry.
           </div>
           <div
             style={{

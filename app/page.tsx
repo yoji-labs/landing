@@ -1,31 +1,39 @@
 import { LandingBrandEntrance } from "@/components/brand/LandingBrandEntrance";
-import { AboutContactSection } from "@/components/landing/AboutContactSection";
-import { DemosPreviewSection } from "@/components/landing/DemosPreviewSection";
-import { FinalCTA } from "@/components/landing/FinalCTA";
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { LandingHeader } from "@/components/landing/LandingHeader";
-import { HeroSection } from "@/components/landing/HeroSection";
+import { CustomSoftware } from "@/components/home/CustomSoftware";
+import { HomeContact } from "@/components/home/HomeContact";
+import { HomeHero } from "@/components/home/HomeHero";
+import { HowWeWork } from "@/components/home/HowWeWork";
+import { PantryFeature } from "@/components/home/PantryFeature";
 import { SectionProgressRail } from "@/components/landing/SectionProgressRail";
-import { ServicesSection } from "@/components/landing/ServicesSection";
 import { ServicesJsonLd } from "@/components/seo/JsonLd";
+import { PageShell } from "@/components/site/PageShell";
+import { buildPageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site-config";
+
+export const metadata = buildPageMetadata({
+  title: `${siteConfig.name} — Operations software for restaurants and small businesses`,
+  description:
+    "YojiLabs makes Drop Your Pantry, demand forecasting and ordering software for independent restaurants, and builds custom software for small businesses.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <LandingBrandEntrance />
-      <LandingHeader />
-      <SectionProgressRail />
-
-      <main>
-        <ServicesJsonLd />
-        <HeroSection />
-        <ServicesSection />
-        <DemosPreviewSection />
-        <AboutContactSection />
-        <FinalCTA />
-      </main>
-
-      <LandingFooter />
-    </div>
+    <PageShell
+      before={
+        <>
+          <LandingBrandEntrance />
+          <SectionProgressRail />
+        </>
+      }
+    >
+      <ServicesJsonLd />
+      <HomeHero />
+      <PantryFeature />
+      <CustomSoftware />
+      <HowWeWork />
+      <HomeContact />
+    </PageShell>
   );
 }

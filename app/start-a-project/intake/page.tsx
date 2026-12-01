@@ -1,19 +1,23 @@
 import { Suspense } from "react";
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { LandingHeader } from "@/components/landing/LandingHeader";
 import { SectionEyebrow } from "@/components/landing/SectionEyebrow";
 import { ProjectIntakeForm } from "@/components/forms/ProjectIntakeForm";
+import { PageShell } from "@/components/site/PageShell";
+import { buildPageMetadata } from "@/lib/metadata";
+
+export const metadata = buildPageMetadata({
+  title: "Send project details",
+  description: "Tell YojiLabs about your project so the first conversation starts with requirements and goals on the table.",
+  path: "/start-a-project/intake",
+});
 
 export default function StartProjectIntakePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <LandingHeader />
-      <main>
+    <PageShell>
         <section className="container-shell py-14 lg:py-18">
           <div className="mx-auto max-w-4xl space-y-10">
             <div className="space-y-5">
-              <SectionEyebrow>Send Project Details</SectionEyebrow>
-              <h1 className="max-w-[12ch] text-5xl sm:text-6xl">
+              <SectionEyebrow>Send project details</SectionEyebrow>
+              <h1 className="display-lg max-w-[14ch]">
                 Give us the context before the call.
               </h1>
               <p className="prose-measure text-lg leading-8 text-text-muted">
@@ -28,8 +32,6 @@ export default function StartProjectIntakePage() {
             </Suspense>
           </div>
         </section>
-      </main>
-      <LandingFooter />
-    </div>
+    </PageShell>
   );
 }

@@ -1,16 +1,17 @@
-import type { DemoChartPoint } from "@/types/site";
+import type { ChartPoint } from "@/types/site";
 
 interface MiniLineChartProps {
   ariaLabel: string;
   chartId: string;
-  points: readonly DemoChartPoint[];
+  points: readonly ChartPoint[];
   valuePrefix?: string;
   valueSuffix?: string;
+  showValues?: boolean;
 }
 
 interface MiniBarChartProps {
   ariaLabel: string;
-  points: readonly DemoChartPoint[];
+  points: readonly ChartPoint[];
   valueSuffix?: string;
 }
 
@@ -44,6 +45,7 @@ export function MiniLineChart({
   points,
   valuePrefix,
   valueSuffix,
+  showValues = true,
 }: MiniLineChartProps) {
   const width = 340;
   const height = 176;
@@ -139,6 +141,7 @@ export function MiniLineChart({
         </svg>
       </div>
 
+      {showValues ? (
       <div className="flex flex-wrap gap-2 text-[11px] font-medium text-text-muted">
         {points.map((point) => (
           <div
@@ -152,6 +155,7 @@ export function MiniLineChart({
           </div>
         ))}
       </div>
+      ) : null}
     </div>
   );
 }
@@ -178,11 +182,11 @@ export function MiniBarChart({
             </span>
             <div className="flex h-28 w-full items-end justify-center rounded-[1rem] bg-surface-soft px-2 py-2">
               <div
-                className="w-full rounded-[0.8rem] bg-[linear-gradient(180deg,#E9A342_0%,#D35F39_100%)] transition-[height] duration-[var(--motion-slow)] ease-[var(--ease-enter)]"
+                className="w-full rounded-[0.8rem] bg-accent transition-[height] duration-[var(--motion-slow)] ease-[var(--ease-enter)]"
                 style={{ height: `${(point.value / maxValue) * 100}%` }}
               />
             </div>
-            <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-text-muted">
+            <span className="whitespace-nowrap text-xs font-medium text-text-muted">
               {point.label}
             </span>
           </div>
@@ -203,7 +207,7 @@ export function StatusMeter({ ariaLabel, items }: StatusMeterProps) {
           </div>
           <div className="h-2.5 rounded-full bg-surface-soft">
             <div
-              className="h-full rounded-full bg-[linear-gradient(90deg,#E9A342_0%,#D35F39_100%)] transition-[width] duration-[var(--motion-slow)] ease-[var(--ease-enter)]"
+              className="h-full rounded-full bg-accent transition-[width] duration-[var(--motion-slow)] ease-[var(--ease-enter)]"
               style={{ width: `${item.value}%` }}
             />
           </div>

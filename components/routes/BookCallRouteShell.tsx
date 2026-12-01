@@ -12,13 +12,14 @@ export function BookCallRouteShell() {
     <section className="container-shell py-14 lg:py-18">
       <div className="mx-auto max-w-5xl space-y-10">
         <div className="space-y-5">
-          <SectionEyebrow>Book a Call</SectionEyebrow>
-          <h1 className="max-w-full text-[2.5rem] sm:max-w-[12ch] sm:text-6xl">
-            Pick a time and keep the next conversation focused.
+          <SectionEyebrow>Book a call</SectionEyebrow>
+          <h1 className="display-lg max-w-[14ch]">
+            {calLink ? "Pick a time that works for you." : "Let's find a time to talk."}
           </h1>
-          <p className="prose-measure text-lg leading-8 text-text-muted">
-            Pick a 30-minute slot. You&apos;ll get a calendar invite and a short prep
-            note so we can spend the call on your workflow, not on introductions.
+          <p className="lede">
+            {calLink
+              ? "Pick a 30-minute slot. You'll get a calendar invite, and we'll spend the call on your workflow, not on introductions."
+              : "Thirty minutes on your workflow, not on introductions. Tell us when suits you and we'll confirm by email."}
           </p>
         </div>
 
@@ -27,8 +28,12 @@ export function BookCallRouteShell() {
             <p className="text-sm font-semibold text-text-strong">What to expect</p>
             <div className="mt-5 space-y-3 text-sm leading-7 text-text-muted">
               <p>We will use the call to clarify the workflow, urgency, and success criteria.</p>
-              <p>Times are shown in your timezone. Reschedule any time from the invite.</p>
-              <p>If you already have details written out, the intake route may prep the call even better.</p>
+              <p>
+                {calLink
+                  ? "Times are shown in your timezone. Reschedule any time from the invite."
+                  : "We'll reply within 1–2 business days with a confirmed time and a calendar invite."}
+              </p>
+              <p>If you already have details written out, sending them first makes the call more useful.</p>
             </div>
           </div>
 
