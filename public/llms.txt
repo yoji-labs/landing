@@ -1,20 +1,20 @@
 # YojiLabs
 
-> YojiLabs is a custom software and automation studio. We build operations systems, internal tools, and integrations around real business workflows — starting with hospitality and service businesses.
+> YojiLabs builds operations software for restaurants and other small businesses. Its product, Drop Your Pantry, forecasts demand for each menu item, sets par levels from the forecast, drafts supplier purchase orders, and reports food cost and usage variance for independent restaurants with one to five locations. YojiLabs also builds custom software, automation, and internal tools.
 
 Contact: hello@yojilabs.com
 
-## Pages
+## Drop Your Pantry
 
-- [Home](https://yojilabs.com/): What we build and how we work.
-- [Demos](https://yojilabs.com/demos): One working product (Kitchen Inventory / Pantry) and two scoped concepts.
-- [Kitchen Inventory demo](https://yojilabs.com/demos/kitchen-inventory): Guided walkthrough of the live Pantry app with sample data.
+- [Product overview](https://yojilabs.com/pantry): What Drop Your Pantry does, who it's for, integrations, and FAQ.
+- [How it works](https://yojilabs.com/pantry/how-it-works): Forecast, par levels, suggested orders, and cost and variance, step by step.
+- [Free forecast backtest](https://yojilabs.com/pantry/backtest): Pilot offer: run the forecast against a restaurant's own POS sales history at no cost.
+
+Integrations: item-level POS sales via CSV export (most POS systems); direct Square connection in development; purchase orders for any supplier that accepts orders by email. No direct ordering integration with broadline distributors.
+
+## Company
+
+- [Home](https://yojilabs.com/): What YojiLabs builds and how it works.
+- [Work](https://yojilabs.com/work): Drop Your Pantry and the kinds of custom software YojiLabs takes on.
 - [Start a project](https://yojilabs.com/start-a-project): Book a call or send project details.
 - [Contact](https://yojilabs.com/contact)
-
-## Services
-
-- Custom software
-- Automation and integrations
-- Operations systems
-- Data and intelligence

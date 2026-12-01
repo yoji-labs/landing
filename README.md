@@ -100,15 +100,17 @@ Content that should stay easy to update without rewriting component structure:
 
 Current internal route map:
 
-- `/`
-- `/demos`
-- `/privacy`
-- `/terms`
-- `/start-a-project`
-- `/start-a-project/book`
-- `/start-a-project/intake`
-- `/#services`
-- `/#about-contact`
+- `/` — YojiLabs home (brand hero, featured Drop Your Pantry, custom software, how we work, contact)
+- `/pantry` — Drop Your Pantry product page
+- `/pantry/how-it-works` — step-by-step product walkthrough
+- `/pantry/backtest` — free forecast backtest request (pilot offer, primary product CTA)
+- `/work` — replaces `/demos` (`/demos` and `/demos/*` redirect here; `/demos/kitchen-inventory` redirects to `/pantry`)
+- `/contact`, `/start-a-project`, `/start-a-project/book`, `/start-a-project/intake`
+- `/privacy`, `/terms` — drafts pending legal review (noindex, excluded from the sitemap)
+
+Product copy for Drop Your Pantry lives in `content/pantry-content.ts`; site-wide copy in `content/site-content.ts`. Owner-facing placeholders render as visible `TODO` marks (`components/site/TodoMark.tsx`, `todo` fields in content); search for `todo` before launch.
+
+Product screenshots: drop PNGs into `public/pantry/screens/` using the file names in `pantryScreens` (`content/pantry-content.ts`), then set that slot's `ready: true`. Until then the illustrative mockups render.
 
 Mocked localhost seams already in place:
 
@@ -117,10 +119,6 @@ Mocked localhost seams already in place:
 - booking adapter + availability dataset: `lib/mocks/mock-booking.ts`
 - mock delay helper: `lib/mocks/mock-delay.ts`
 
-Future live demo-link seam:
-
-- demo route/hero/homepage preview data lives in `content/demo-content.ts`
-- each demo carries a typed destination contract so future live links can attach without rewriting the rendering components
 
 ## Future Backend Notes
 
