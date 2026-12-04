@@ -26,6 +26,8 @@ Current design (approved Fable round-5 mock):
 - the product is shown with built app windows from `components/pantry-ui/`, not photos; `photo-slot` comments in the page sections mark where shoot photos go later
 - scroll motion uses the `motion` package through `components/motion/Reveal.tsx`: each piece plays once, and everything renders static under `prefers-reduced-motion` or without scripts
 - the header is the same warm oat on every page
+- the brand lockup (`components/brand/BrandLockup.tsx`) is the symbol with the "YOJI LABS" wordmark in Satoshi; Satoshi is loaded for the wordmark only
+- the brand entrance (`components/brand/YojiLabsLoaderOverlay.tsx`) plays once on the first page load of a browser session and is gone within 0.8s; it is hidden by default and shown only by an inline script, so it never appears without scripts, with reduced motion, or on client-side navigation
 
 Tests reuse a dev server that is already running when `PLAYWRIGHT_BASE_URL` is set, for example `PLAYWRIGHT_BASE_URL=http://localhost:3107 npm test`.
 
