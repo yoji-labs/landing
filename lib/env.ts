@@ -7,8 +7,7 @@ import type {
 } from "@/types/site";
 
 const DEFAULT_SITE_URL: AbsoluteUrl = "http://localhost:3000";
-const DEFAULT_PANTRY_APP_URL: AbsoluteUrl =
-  "https://pantry.yojilabs.com/login?redirect_url=https%3A%2F%2Fpantry.yojilabs.com%2Fdashboard";
+const DEFAULT_PANTRY_APP_URL: AbsoluteUrl = "https://pantry.yojilabs.com";
 const DEFAULT_OG_IMAGE_PATH = "/brand/og-placeholder.png";
 
 function readEnv(key: string): string | undefined {
@@ -126,14 +125,6 @@ export const env: SiteUrlConfig = {
   marketingRouteBase: readMarketingRouteBase("NEXT_PUBLIC_MARKETING_ROUTE_BASE"),
   externalApps: {
     pantryApp: readAbsoluteUrl("NEXT_PUBLIC_PANTRY_APP_URL", DEFAULT_PANTRY_APP_URL),
-    kitchenInventoryDemo: readAbsoluteUrl(
-      "NEXT_PUBLIC_KITCHEN_INVENTORY_DEMO_URL",
-      DEFAULT_PANTRY_APP_URL,
-    ),
-    bookingsWebsiteDemo: readOptionalAbsoluteUrl("NEXT_PUBLIC_BOOKINGS_DEMO_URL"),
-    operationsDashboardDemo: readOptionalAbsoluteUrl(
-      "NEXT_PUBLIC_OPERATIONS_DASHBOARD_DEMO_URL",
-    ),
   },
   contactEndpoints: {
     generalContact: readOptionalAbsoluteUrl("NEXT_PUBLIC_CONTACT_ENDPOINT"),
@@ -143,7 +134,6 @@ export const env: SiteUrlConfig = {
   integrations: {
     calLink: readEnv("NEXT_PUBLIC_CAL_LINK") ?? null,
     turnstileSiteKey: readEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY") ?? null,
-    pantryTourUrl: readOptionalAbsoluteUrl("NEXT_PUBLIC_PANTRY_TOUR_URL"),
   },
 };
 

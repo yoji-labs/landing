@@ -1,31 +1,31 @@
-import { LandingBrandEntrance } from "@/components/brand/LandingBrandEntrance";
-import { AboutContactSection } from "@/components/landing/AboutContactSection";
-import { DemosPreviewSection } from "@/components/landing/DemosPreviewSection";
-import { FinalCTA } from "@/components/landing/FinalCTA";
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { LandingHeader } from "@/components/landing/LandingHeader";
-import { HeroSection } from "@/components/landing/HeroSection";
-import { SectionProgressRail } from "@/components/landing/SectionProgressRail";
-import { ServicesSection } from "@/components/landing/ServicesSection";
-import { ServicesJsonLd } from "@/components/seo/JsonLd";
+import type { Metadata } from "next";
+import { AboutStudio } from "@/components/home/AboutStudio";
+import { ContactBand } from "@/components/home/ContactBand";
+import { CustomWork } from "@/components/home/CustomWork";
+import { HomeHero } from "@/components/home/HomeHero";
+import { HowWeWork } from "@/components/home/HowWeWork";
+import { PantryBand } from "@/components/home/PantryBand";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { siteConfig } from "@/lib/site-config";
 
-export default function Home() {
+export const metadata: Metadata = {
+  alternates: { canonical: siteConfig.urls.canonicalUrl },
+};
+
+export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <LandingBrandEntrance />
-      <LandingHeader />
-      <SectionProgressRail />
-
+    <>
+      <SiteHeader />
       <main>
-        <ServicesJsonLd />
-        <HeroSection />
-        <ServicesSection />
-        <DemosPreviewSection />
-        <AboutContactSection />
-        <FinalCTA />
+        <HomeHero />
+        <PantryBand />
+        <CustomWork />
+        <HowWeWork />
+        <AboutStudio />
+        <ContactBand />
       </main>
-
-      <LandingFooter />
-    </div>
+      <SiteFooter />
+    </>
   );
 }

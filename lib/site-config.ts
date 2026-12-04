@@ -5,9 +5,9 @@ export const siteConfig = {
   name: "YojiLabs",
   titleTemplate: "%s | YojiLabs",
   description:
-    "Custom software, automation, and internal tools built around real business workflows.",
+    "YojiLabs is a small software studio building ordering, scheduling, internal tools and workflow automation for independent businesses. Makers of Pantry, forecasting and ordering software for independent restaurants.",
   contactEmail: "hello@yojilabs.com",
-  tagline: "Custom software and automation studio",
+  tagline: "operations software for small businesses",
   socialProfiles: ["https://github.com/yoji-labs"],
   deploymentStage: seoEnv.deploymentStage,
   allowIndexing: seoEnv.allowIndexing,
