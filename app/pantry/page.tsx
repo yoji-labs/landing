@@ -48,7 +48,7 @@ export default function PantryPage() {
         <PositioningBand />
         <BacktestBand />
       </main>
-      <SiteFooter variant="pantry" />
+      <SiteFooter />
     </>
   );
 }

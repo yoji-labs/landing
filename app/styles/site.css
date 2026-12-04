@@ -268,25 +268,6 @@
 .backtest-content p { max-width: 48ch; font-size: 18px; line-height: 1.6; color: var(--ink-on-amber-muted); }
 .backtest-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 14px; }
 
-/* ---------- Footer ---------- */
-.site-footer { padding: 32px 0 40px; border-top: 1px solid var(--rule); }
-.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; color: var(--ink-muted); }
-.footer-brand { display: inline-flex; align-items: center; gap: 10px; }
-.footer-brand img { width: 20px; height: 20px; object-fit: contain; }
-.footer-links { display: flex; align-items: center; gap: 28px; }
-
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: transparent;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-
-.footer-links a:hover { color: var(--ink); text-decoration-color: var(--ink); }
-
 /* ==========================================================
    Form and legal routes
    ========================================================== */
