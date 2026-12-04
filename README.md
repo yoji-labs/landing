@@ -18,39 +18,16 @@ For planning discipline, build conventions, and frontend quality expectations, u
 
 This repo does **not** provide the final visual design system for the landing page. The visual direction comes from the local YojiLabs brand and mockup assets.
 
-Current refinement direction for the homepage:
+Current design (approved Fable round-5 mock):
 
-- preserve the existing YojiLabs structure instead of redesigning from scratch
-- use the harness as process guidance, not as the landing page's final visual source
-- keep Satoshi for hierarchy and Inter for supporting UI
-- favor denser section rhythm over adding filler sections
-- keep demo previews clearly distinct by product type while preserving a shared YojiLabs UI system
+- `/` is the studio home and `/pantry` is the Pantry by YojiLabs product page
+- palette, radii and shadow are CSS variables in `app/globals.css`, mapped into the shadcn/ui theme; components in `components/ui/` are shadcn primitives restyled to those tokens
+- type is Instrument Sans for headings and Inter for text, both through `next/font`
+- the product is shown with built app windows from `components/pantry-ui/`, not photos; `photo-slot` comments in the page sections mark where shoot photos go later
+- scroll motion uses the `motion` package through `components/motion/Reveal.tsx`: each piece plays once, and everything renders static under `prefers-reduced-motion` or without scripts
+- the header is the same warm oat on every page
 
-Reusable brand primitives added during the flare pass:
-
-- `components/brand/YojiLabsLoader.tsx`
-- `components/brand/YojiLabsLoaderOverlay.tsx`
-- `components/brand/yojilabs-loader.module.css`
-
-Usage example:
-
-```tsx
-import { YojiLabsLoader } from "@/components/brand/YojiLabsLoader";
-
-export default function Example() {
-  return <YojiLabsLoader variant="full" size="md" />;
-}
-```
-
-Overlay usage stays separate so the loader primitive remains portable:
-
-```tsx
-import { YojiLabsLoaderOverlay } from "@/components/brand/YojiLabsLoaderOverlay";
-
-export default function ExampleOverlay() {
-  return <YojiLabsLoaderOverlay variant="full" size="lg" />;
-}
-```
+Tests reuse a dev server that is already running when `PLAYWRIGHT_BASE_URL` is set, for example `PLAYWRIGHT_BASE_URL=http://localhost:3107 npm test`.
 
 ## Local Development Intent
 
@@ -61,7 +38,6 @@ The first build should be fully runnable locally with mocked behavior for:
 - booking flow
 - project intake submissions
 - general contact submissions
-- demo data
 - success states
 
 ## Config and Environment Notes
@@ -69,7 +45,7 @@ The first build should be fully runnable locally with mocked behavior for:
 External URLs should be environment-driven from day one. Plan for configuration of:
 
 - primary CTA destinations
-- demo/app URLs
+- the Pantry app URL
 - contact endpoints
 - canonical site URL
 - Open Graph image URL
@@ -83,9 +59,6 @@ Current environment seam in the app:
 - `NEXT_PUBLIC_DEPLOYMENT_STAGE`
 - `NEXT_PUBLIC_MARKETING_ROUTE_BASE`
 - `NEXT_PUBLIC_PANTRY_APP_URL`
-- `NEXT_PUBLIC_KITCHEN_INVENTORY_DEMO_URL`
-- `NEXT_PUBLIC_BOOKINGS_DEMO_URL`
-- `NEXT_PUBLIC_OPERATIONS_DASHBOARD_DEMO_URL`
 - `NEXT_PUBLIC_CONTACT_ENDPOINT`
 - `NEXT_PUBLIC_PROJECT_INTAKE_ENDPOINT`
 - `NEXT_PUBLIC_BOOKING_ENDPOINT`
@@ -96,19 +69,20 @@ Content that should stay easy to update without rewriting component structure:
 - contact info
 - section headings and copy
 - footer content
-- hero preview datasets and labels
+- sample data shown in the app windows (`components/pantry-ui/sample-data.ts`)
 
 Current internal route map:
 
 - `/`
-- `/demos`
+- `/pantry`
+- `/contact`
 - `/privacy`
 - `/terms`
 - `/start-a-project`
 - `/start-a-project/book`
 - `/start-a-project/intake`
-- `/#services`
-- `/#about-contact`
+- `/#work`, `/#about`, `/#contact`
+- `/demos` and `/demos/*` redirect to `/pantry`
 
 Mocked localhost seams already in place:
 
@@ -117,10 +91,9 @@ Mocked localhost seams already in place:
 - booking adapter + availability dataset: `lib/mocks/mock-booking.ts`
 - mock delay helper: `lib/mocks/mock-delay.ts`
 
-Future live demo-link seam:
+Pantry app link seam:
 
-- demo route/hero/homepage preview data lives in `content/demo-content.ts`
-- each demo carries a typed destination contract so future live links can attach without rewriting the rendering components
+- `NEXT_PUBLIC_PANTRY_APP_URL` sets where "Open the app" goes; it defaults to `https://pantry.yojilabs.com`
 
 ## Future Backend Notes
 
