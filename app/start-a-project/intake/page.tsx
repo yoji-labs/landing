@@ -1,35 +1,45 @@
 import { Suspense } from "react";
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { LandingHeader } from "@/components/landing/LandingHeader";
-import { SectionEyebrow } from "@/components/landing/SectionEyebrow";
+import type { Metadata } from "next";
 import { ProjectIntakeForm } from "@/components/forms/ProjectIntakeForm";
+import { RoutePage } from "@/components/routes/RoutePage";
+import { Card, CardContent } from "@/components/ui/card";
+import { BACKTEST_INTEREST, routes } from "@/content/site-content";
 
-export default function StartProjectIntakePage() {
+export const metadata: Metadata = {
+  title: "Send project details",
+  description:
+    "Send YojiLabs the details of your project, or request a free Pantry forecast backtest on your own POS sales history.",
+  alternates: { canonical: routes.startProjectIntake },
+};
+
+const copy = {
+  project: {
+    title: "Send project details",
+    lead: "Tell us enough that the first conversation can start with requirements, constraints and goals already on the table. We read every submission before we reply.",
+  },
+  backtest: {
+    title: "Request a free forecast backtest",
+    lead: "Tell us about your restaurant and which POS you use. We reply with how to share a recent sales export, then run Pantry's forecast against your past weeks. Free, with no contract.",
+  },
+} as const;
+
+export default async function StartProjectIntakePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ interest?: string | string[] }>;
+}) {
+  const { interest } = await searchParams;
+  const { title, lead } = interest === BACKTEST_INTEREST ? copy.backtest : copy.project;
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <LandingHeader />
-      <main>
-        <section className="container-shell py-14 lg:py-18">
-          <div className="mx-auto max-w-4xl space-y-10">
-            <div className="space-y-5">
-              <SectionEyebrow>Send Project Details</SectionEyebrow>
-              <h1 className="max-w-[12ch] text-5xl sm:text-6xl">
-                Give us the context before the call.
-              </h1>
-              <p className="prose-measure text-lg leading-8 text-text-muted">
-                Tell us enough that the first conversation can start with requirements,
-                constraints, and goals already on the table. We read every submission
-                before we reply.
-              </p>
-            </div>
-
-            <Suspense fallback={null}>
-              <ProjectIntakeForm />
-            </Suspense>
-          </div>
-        </section>
-      </main>
-      <LandingFooter />
-    </div>
+    <RoutePage title={title} lead={lead}>
+      <Card className="max-w-[760px]">
+        <CardContent>
+          <Suspense fallback={null}>
+            <ProjectIntakeForm />
+          </Suspense>
+        </CardContent>
+      </Card>
+    </RoutePage>
   );
 }

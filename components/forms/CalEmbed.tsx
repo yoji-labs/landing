@@ -21,8 +21,8 @@ export function CalEmbed({ calLink }: CalEmbedProps) {
       cal("ui", {
         theme: "light",
         cssVarsPerTheme: {
-          light: { "cal-brand": "#d35f39" },
-          dark: { "cal-brand": "#e9a342" },
+          light: { "cal-brand": "#302b25" },
+          dark: { "cal-brand": "#edb34e" },
         },
         hideEventTypeDetails: false,
         layout: "month_view",
@@ -37,7 +37,7 @@ export function CalEmbed({ calLink }: CalEmbedProps) {
   return (
     <div
       data-testid="cal-embed"
-      className="w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden rounded-[var(--radius-panel)] border border-border bg-surface"
+      className="w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden rounded-md border border-rule bg-surface"
     >
       <Cal
         namespace={NAMESPACE}

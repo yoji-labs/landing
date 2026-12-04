@@ -1,19 +1,20 @@
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { LandingHeader } from "@/components/landing/LandingHeader";
+import type { Metadata } from "next";
 import { LegalPlaceholder } from "@/components/routes/LegalPlaceholder";
+import { RoutePage } from "@/components/routes/RoutePage";
+import { routes } from "@/content/site-content";
+
+export const metadata: Metadata = {
+  title: "Privacy",
+  alternates: { canonical: routes.privacy },
+};
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <LandingHeader />
-      <main>
-        <LegalPlaceholder
-          eyebrow="Privacy"
-          title="Privacy details are being finalized."
-          description="This placeholder page exists so the landing site can ship with working legal links during localhost-first development. The production privacy policy will be added before launch."
-        />
-      </main>
-      <LandingFooter />
-    </div>
+    <RoutePage
+      title="Privacy details are being finalized."
+      lead="We collect only what you send us through the forms on this site, and use it to reply to you. The full privacy policy is being written."
+    >
+      <LegalPlaceholder topic="Privacy" />
+    </RoutePage>
   );
 }
