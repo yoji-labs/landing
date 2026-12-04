@@ -68,6 +68,30 @@ test("the backtest request arrives with its project type and copy in place", asy
   await expect(page.getByRole("button", { name: "Request the backtest" })).toBeVisible();
 });
 
+test("the footer backtest link reclassifies an intake form that is already open", async ({
+  page,
+}) => {
+  await page.goto("/start-a-project/intake");
+  const projectType = page.getByLabel("What kind of project is this?");
+  await expect(projectType).toHaveValue("");
+  await page.getByLabel("Name").fill("Dana");
+  await page.getByLabel("Email").fill("dana@example.com");
+  await page.getByLabel("Business").fill("Yoji Bistro");
+
+  // A query-only navigation: same route, so the form stays mounted.
+  await page.getByRole("contentinfo").getByRole("link", { name: "Request a backtest" }).click();
+  await expect(page).toHaveURL(/\/start-a-project\/intake\?interest=pantry-backtest$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Request a free forecast backtest" }),
+  ).toBeVisible();
+
+  await expect(projectType).toHaveValue("pantry-backtest");
+  await expect(page.getByRole("button", { name: "Request the backtest" })).toBeVisible();
+  // What was already typed survives the switch.
+  await expect(page.getByLabel("Name")).toHaveValue("Dana");
+  await expect(page.getByLabel("Tell us about your restaurant and POS")).toBeVisible();
+});
+
 test("an unknown project type falls back to the default", async ({ page }) => {
   await page.goto("/start-a-project/intake?interest=not-a-real-option");
   await expect(

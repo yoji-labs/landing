@@ -24,12 +24,17 @@ const initialValues: ProjectIntakeFormInput = {
   projectNeeds: "",
 };
 
+/** The project type a link asked for, e.g. ?interest=pantry-backtest; anything unknown is none. */
+function interestFromQuery(value: string | null) {
+  return intakeInterests.some((option) => option.value === value) ? (value ?? "") : "";
+}
+
 export function ProjectIntakeForm() {
-  // Pre-selected project type, e.g. ?interest=pantry-backtest from the Pantry page.
-  const initialInterest = useSearchParams().get("interest");
-  const [interest, setInterest] = useState(
-    intakeInterests.some((option) => option.value === initialInterest) ? (initialInterest ?? "") : "",
-  );
+  const queryInterest = interestFromQuery(useSearchParams().get("interest"));
+  const [interest, setInterest] = useState(queryInterest);
+  // A link to this same route with another ?interest keeps the form mounted, so the
+  // project type has to follow the query; what the visitor has typed stays put.
+  const [syncedQueryInterest, setSyncedQueryInterest] = useState(queryInterest);
   const [honeypot, setHoneypot] = useState("");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [startedAt] = useState(() => Date.now());
@@ -41,6 +46,16 @@ export function ProjectIntakeForm() {
   );
   const [feedback, setFeedback] = useState("");
   const isBacktest = interest === BACKTEST_INTEREST;
+
+  if (queryInterest !== syncedQueryInterest) {
+    setSyncedQueryInterest(queryInterest);
+    setInterest(queryInterest);
+    // Arriving by such a link after sending one request starts a new one.
+    if (submitState === "success") {
+      setSubmitState("idle");
+      setFeedback("");
+    }
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
