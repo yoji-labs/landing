@@ -67,17 +67,19 @@ test("pantry calls to action go to the backtest request and the app", async ({ p
     await expect(link).toHaveAttribute("href", "/start-a-project/intake?interest=pantry-backtest");
   }
 
+  // Header, hero, backtest band and the footer's Pantry column.
   const appLinks = page.getByRole("link", { name: "Open the app" });
-  await expect(appLinks).toHaveCount(3);
+  await expect(appLinks).toHaveCount(4);
   for (const link of await appLinks.all()) {
     await expect(link).toHaveAttribute("href", /^https:\/\/pantry\.yojilabs\.com\/?$/);
   }
 
-  await expect(page.getByRole("link", { name: "Request a backtest", exact: true })).toHaveAttribute(
-    "href",
-    "#backtest",
-  );
-  await expect(page.getByRole("link", { name: "YojiLabs Studio" })).toHaveAttribute("href", "/");
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: "Request a backtest" }),
+  ).toHaveAttribute("href", "#backtest");
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: "YojiLabs", exact: true }),
+  ).toHaveAttribute("href", "/");
 });
 
 test("scroll motion plays once as a block enters the viewport", async ({ page }) => {

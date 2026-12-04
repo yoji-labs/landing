@@ -31,8 +31,9 @@ test("home renders the studio page with one h1 and its sections", async ({ page 
 test("home calls to action lead to the project flow and the Pantry page", async ({ page }) => {
   await page.goto("/");
 
+  // Header button, hero button and the footer's Studio column.
   const startLinks = page.getByRole("link", { name: "Start a project" });
-  await expect(startLinks).toHaveCount(2);
+  await expect(startLinks).toHaveCount(3);
   for (const link of await startLinks.all()) {
     await expect(link).toHaveAttribute("href", "/start-a-project");
   }
@@ -48,7 +49,9 @@ test("home calls to action lead to the project flow and the Pantry page", async 
   await expect(
     page.getByRole("link", { name: "Looking for restaurant ordering? Visit Pantry" }),
   ).toHaveAttribute("href", "/pantry");
-  await expect(page.getByRole("link", { name: "hello@yojilabs.com" })).toHaveAttribute(
+  await expect(
+    page.getByRole("main").getByRole("link", { name: "hello@yojilabs.com" }),
+  ).toHaveAttribute(
     "href",
     "mailto:hello@yojilabs.com",
   );
