@@ -1,38 +1,73 @@
-"use client";
-
+import type { CSSProperties } from "react";
 import { YojiLabsLoader } from "@/components/brand/YojiLabsLoader";
+import styles from "@/components/brand/yojilabs-loader.module.css";
 
-interface YojiLabsLoaderOverlayProps {
-  visible?: boolean;
-  loop?: boolean;
-  size?: "sm" | "md" | "lg";
-  variant?: "mark" | "full";
-  timingPreset?: "default" | "startup";
-  onComplete?: () => void;
+export const INTRO_ELEMENT_ID = "yojilabs-intro";
+export const INTRO_STORAGE_KEY = "yojilabs:intro-seen";
+
+/** Milliseconds. The overlay is gone at most CAP + FADE after it appears. */
+const INTRO_TIMING = {
+  /** Long enough for the mark and wordmark to land and be noticed. */
+  min: 900,
+  /** The fade starts no later than this, whatever the page is doing. */
+  cap: 1100,
+  fade: 250,
+} as const;
+
+// Runs while the document is still being parsed, so the decision is made before the
+// first paint: no flash of the page, and no overlay at all on later loads. The page
+// underneath is already server-rendered; the fade starts once it has painted.
+const introScript = `(function(){
+var el=document.getElementById(${JSON.stringify(INTRO_ELEMENT_ID)});
+if(!el)return;
+try{
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(sessionStorage.getItem(${JSON.stringify(INTRO_STORAGE_KEY)}))return;
+sessionStorage.setItem(${JSON.stringify(INTRO_STORAGE_KEY)},"1");
+}catch(e){return}
+var MIN=${INTRO_TIMING.min},CAP=${INTRO_TIMING.cap},FADE=${INTRO_TIMING.fade},start=performance.now();
+el.setAttribute("data-state","play");
+function done(){el.setAttribute("data-state","done")}
+var capTimer=setTimeout(done,CAP+FADE+20);
+function leave(){
+if(performance.now()-start>=CAP)return;
+clearTimeout(capTimer);
+el.setAttribute("data-state","leave");
+setTimeout(done,FADE+20);
 }
+function painted(){
+requestAnimationFrame(function(){requestAnimationFrame(function(){
+setTimeout(leave,Math.max(0,MIN-(performance.now()-start)));
+})});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",painted,{once:true});
+else painted();
+})();`;
 
-export function YojiLabsLoaderOverlay({
-  visible = true,
-  loop = false,
-  size = "lg",
-  variant = "full",
-  timingPreset = "default",
-  onComplete,
-}: YojiLabsLoaderOverlayProps) {
+/**
+ * The brand entrance. It is hidden by default and only the inline script can show it,
+ * so it plays once per browser session, never without scripts, never with reduced
+ * motion, and never on client-side navigation (the root layout does not re-render).
+ */
+export function YojiLabsLoaderOverlay() {
+  const timing = {
+    "--intro-cap": `${INTRO_TIMING.cap}ms`,
+    "--intro-fade": `${INTRO_TIMING.fade}ms`,
+  } as CSSProperties;
+
   return (
-    <div
-      aria-hidden="true"
-      className={`fixed inset-0 z-50 grid place-items-center bg-[linear-gradient(180deg,rgba(250,247,241,0.985)_0%,rgba(247,243,236,0.972)_100%)] transition-opacity duration-[var(--motion-standard)] ease-[var(--ease-standard)] ${
-        visible ? "opacity-100" : "opacity-0"
-      }`}
-    >
-      <YojiLabsLoader
-        size={size}
-        variant={variant}
-        loop={loop}
-        timingPreset={timingPreset}
-        onComplete={onComplete}
-      />
-    </div>
+    <>
+      <div
+        id={INTRO_ELEMENT_ID}
+        className={styles.overlay}
+        style={timing}
+        aria-hidden="true"
+        // The script sets data-state before React hydrates.
+        suppressHydrationWarning
+      >
+        <YojiLabsLoader size="md" variant="full" className={styles.intro} />
+      </div>
+      <script dangerouslySetInnerHTML={{ __html: introScript }} />
+    </>
   );
 }

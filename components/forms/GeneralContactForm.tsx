@@ -1,17 +1,16 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { Field, fieldState, FormNotice } from "@/components/forms/Field";
 import { HoneypotField } from "@/components/forms/HoneypotField";
 import { TurnstileWidget } from "@/components/forms/TurnstileWidget";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { responseNote } from "@/content/site-content";
 import { validateGeneralContact, type FieldErrors } from "@/lib/forms/schema";
 import { formsUseMocks, submitGeneralContact } from "@/lib/forms/submit";
 import type { GeneralContactFormInput } from "@/types/site";
-
-interface GeneralContactFormProps {
-  title: string;
-  responseNote: string;
-  embedded?: boolean;
-}
 
 type FormErrors = FieldErrors<GeneralContactFormInput>;
 
@@ -22,11 +21,7 @@ const initialValues: GeneralContactFormInput = {
   message: "",
 };
 
-export function GeneralContactForm({
-  title,
-  responseNote,
-  embedded = false,
-}: GeneralContactFormProps) {
+export function GeneralContactForm() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitState, setSubmitState] = useState<"idle" | "submitting" | "success" | "error">(
@@ -89,115 +84,84 @@ export function GeneralContactForm({
     }
   }
 
-  return (
-    <div className={embedded ? "min-w-0 px-0 py-0 sm:px-0" : "card-surface min-w-0 px-6 py-7 sm:px-7"}>
-      <p className="break-words text-sm font-semibold text-text-strong">{title}</p>
-
-      {submitState === "success" ? (
-        <div className="mt-5 space-y-4 rounded-[var(--radius-card)] border border-[#D8C08F] bg-surface-soft px-5 py-5">
-          <p className="text-base font-semibold text-text-strong">
-            Sent — check your inbox
-          </p>
-          <p className="text-sm leading-7 text-text-muted">{feedback}</p>
-          <p className="text-sm leading-7 text-text-muted">{responseNote}</p>
-          <button
+  if (submitState === "success") {
+    return (
+      <div className="grid gap-5">
+        <h2 className="text-2xl">Message sent</h2>
+        <FormNotice>
+          <p>{feedback}</p>
+          <p>{responseNote}</p>
+        </FormNotice>
+        <div>
+          <Button
             type="button"
-            className="inline-flex min-h-10 w-full items-center justify-center rounded-[var(--radius-card)] border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition hover:border-accent/35 hover:text-accent sm:w-auto"
+            variant="outline"
             onClick={() => {
               setSubmitState("idle");
               setFeedback("");
             }}
           >
             Send another message
-          </button>
+          </Button>
         </div>
-      ) : (
-        <form className="relative mt-5 min-w-0 space-y-4" onSubmit={handleSubmit} noValidate>
-          <HoneypotField value={honeypot} onChange={setHoneypot} />
-          <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-            <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-              <span>Name</span>
-              <input
-                value={values.name}
-                onChange={(event) => updateField("name", event.target.value)}
-                className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
-              />
-              {errors.name ? (
-                <span className="block text-xs font-medium text-accent">
-                  {errors.name}
-                </span>
-              ) : null}
-            </label>
+      </div>
+    );
+  }
 
-            <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-              <span>Email</span>
-              <input
-                type="email"
-                value={values.email}
-                onChange={(event) => updateField("email", event.target.value)}
-                className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
-              />
-              {errors.email ? (
-                <span className="block text-xs font-medium text-accent">
-                  {errors.email}
-                </span>
-              ) : null}
-            </label>
-          </div>
+  return (
+    <form className="relative grid min-w-0 gap-5" onSubmit={handleSubmit} noValidate>
+      <HoneypotField value={honeypot} onChange={setHoneypot} />
+      <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+        <Field id="contact-name" label="Name" error={errors.name}>
+          <Input
+            {...fieldState("contact-name", errors.name)}
+            autoComplete="name"
+            value={values.name}
+            onChange={(event) => updateField("name", event.target.value)}
+          />
+        </Field>
+        <Field id="contact-email" label="Email" error={errors.email}>
+          <Input
+            {...fieldState("contact-email", errors.email)}
+            type="email"
+            autoComplete="email"
+            value={values.email}
+            onChange={(event) => updateField("email", event.target.value)}
+          />
+        </Field>
+      </div>
 
-          <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-            <span>Subject</span>
-            <input
-              value={values.subject}
-              onChange={(event) => updateField("subject", event.target.value)}
-              className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
-            />
-            {errors.subject ? (
-              <span className="block text-xs font-medium text-accent">
-                {errors.subject}
-              </span>
-            ) : null}
-          </label>
+      <Field id="contact-subject" label="Subject" error={errors.subject}>
+        <Input
+          {...fieldState("contact-subject", errors.subject)}
+          value={values.subject}
+          onChange={(event) => updateField("subject", event.target.value)}
+        />
+      </Field>
 
-          <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-            <span>Message</span>
-            <textarea
-              value={values.message}
-              onChange={(event) => updateField("message", event.target.value)}
-              rows={5}
-              className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
-            />
-            {errors.message ? (
-              <span className="block text-xs font-medium text-accent">
-                {errors.message}
-              </span>
-            ) : null}
-          </label>
+      <Field id="contact-message" label="Message" error={errors.message}>
+        <Textarea
+          {...fieldState("contact-message", errors.message)}
+          rows={6}
+          value={values.message}
+          onChange={(event) => updateField("message", event.target.value)}
+        />
+      </Field>
 
-          {submitState === "error" ? (
-            <div className="rounded-[var(--radius-card)] border border-[#D8C08F] bg-surface-soft px-4 py-3 text-sm leading-7 text-accent">
-              {feedback}
-            </div>
-          ) : null}
+      {submitState === "error" ? <FormNotice tone="error">{feedback}</FormNotice> : null}
 
-          <TurnstileWidget onToken={handleToken} />
+      <TurnstileWidget onToken={handleToken} />
 
-          <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <p className="min-w-0 break-words text-xs leading-6 text-text-muted sm:flex-1">
-              {formsUseMocks
-                ? "Local preview: type “error” in the subject to see the failure state."
-                : "We reply from hello@yojilabs.com within two business days."}
-            </p>
-            <button
-              type="submit"
-              disabled={submitState === "submitting"}
-              className="inline-flex min-h-10 w-full items-center justify-center rounded-[var(--radius-card)] bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
-            >
-              {submitState === "submitting" ? "Sending..." : "Send Message"}
-            </button>
-          </div>
-        </form>
-      )}
-    </div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="min-w-0 text-sm leading-snug text-ink-muted sm:max-w-[38ch]">
+          {formsUseMocks
+            ? "Local preview: type “error” in the subject to see the failure state."
+            : "We reply from hello@yojilabs.com within two business days."}
+        </p>
+        <Button type="submit" disabled={submitState === "submitting"} className="max-sm:w-full">
+          {submitState === "submitting" ? "Sending" : "Send message"}
+        </Button>
+      </div>
+    </form>
   );
 }

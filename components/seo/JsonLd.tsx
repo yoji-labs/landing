@@ -1,7 +1,10 @@
-import { siteContent } from "@/content/site-content";
+import { pantryAppUrl, pantryDefinition, routes } from "@/content/site-content";
 import { siteConfig } from "@/lib/site-config";
 
 type JsonLdValue = Record<string, unknown>;
+
+const organizationId = `${siteConfig.urls.siteUrl}#organization`;
+const pantryId = `${new URL(routes.pantry, siteConfig.urls.siteUrl).toString()}#software`;
 
 function absolute(path: string) {
   return new URL(path, siteConfig.urls.siteUrl).toString();
@@ -18,18 +21,26 @@ export function OrganizationJsonLd() {
   const organization: JsonLdValue = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": `${siteConfig.urls.siteUrl}#organization`,
+    "@id": organizationId,
     name: siteConfig.name,
     url: siteConfig.urls.siteUrl,
     logo: absolute(siteConfig.brand.logo),
     email: siteConfig.contactEmail,
     description: siteConfig.description,
     sameAs: siteConfig.socialProfiles,
+    knowsAbout: [
+      "Operations software for small businesses",
+      "Restaurant demand forecasting",
+      "Inventory and supplier ordering",
+      "Internal tools",
+      "Workflow automation",
+    ],
+    brand: { "@type": "Brand", name: "Pantry by YojiLabs", url: absolute(routes.pantry) },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
       email: siteConfig.contactEmail,
-      url: absolute(siteContent.routeMap.contact),
+      url: absolute(routes.contact),
     },
   };
 
@@ -39,7 +50,7 @@ export function OrganizationJsonLd() {
     "@id": `${siteConfig.urls.siteUrl}#website`,
     url: siteConfig.urls.siteUrl,
     name: siteConfig.name,
-    publisher: { "@id": `${siteConfig.urls.siteUrl}#organization` },
+    publisher: { "@id": organizationId },
   };
 
   return (
@@ -50,27 +61,33 @@ export function OrganizationJsonLd() {
   );
 }
 
-export function ServicesJsonLd() {
-  const services = siteContent.home.services.cards.map((card) => ({
-    "@type": "Service",
-    name: card.title,
-    description: card.description,
-    provider: { "@id": `${siteConfig.urls.siteUrl}#organization` },
-    areaServed: "US",
-    url: absolute(siteContent.routeMap.servicesAnchor),
-  }));
-
+/** Describes Pantry as the studio's product. No price or rating: neither is published. */
+export function PantrySoftwareJsonLd() {
   return (
     <JsonLdScript
       data={{
         "@context": "https://schema.org",
-        "@type": "ItemList",
-        name: `${siteConfig.name} services`,
-        itemListElement: services.map((service, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          item: service,
-        })),
+        "@type": "SoftwareApplication",
+        "@id": pantryId,
+        name: "Pantry",
+        alternateName: "Pantry by YojiLabs",
+        description: pantryDefinition,
+        url: absolute(routes.pantry),
+        installUrl: pantryAppUrl,
+        applicationCategory: "BusinessApplication",
+        applicationSubCategory: "Restaurant demand forecasting and inventory ordering",
+        operatingSystem: "Web",
+        featureList: [
+          "Demand forecast per menu item from POS sales history",
+          "Par levels recalculated from the forecast",
+          "Supplier purchase orders drafted for manager approval",
+          "Weekly food cost and variance reporting",
+        ],
+        audience: {
+          "@type": "BusinessAudience",
+          audienceType: "Independent restaurants with one to five locations",
+        },
+        publisher: { "@id": organizationId },
       }}
     />
   );

@@ -1,20 +1,36 @@
 # YojiLabs
 
-> YojiLabs is a custom software and automation studio. We build operations systems, internal tools, and integrations around real business workflows — starting with hospitality and service businesses.
+> YojiLabs is a small software studio that builds operations software for small businesses: ordering, scheduling, internal tools and workflow automation. Its flagship product is Pantry, forecasting and ordering software for independent restaurants.
 
 Contact: hello@yojilabs.com
 
+## Pantry by YojiLabs
+
+Pantry is forecasting and ordering software for independent restaurants with one to five locations. It reads your POS sales, forecasts what each dish will sell, and drafts supplier orders for a manager to approve.
+
+What Pantry does:
+
+- Forecasts demand per menu item from POS sales history.
+- Recalculates ingredient par levels from the forecast.
+- Drafts purchase orders grouped by supplier for a manager to review, edit and approve.
+- Reports weekly food cost and variance in plain language.
+
+Pantry works alongside a restaurant's existing POS and suppliers. Broad back-office suites such as Restaurant365 and MarketMan suit larger groups that want accounting, payroll and scheduling in one system; Pantry is the focused forecast-to-order loop for independent operators.
+
+YojiLabs offers a free forecast backtest: share a recent POS sales export and we run the forecast against your past weeks.
+
+## Custom work
+
+- Internal tools: stockroom counts, receiving logs, shift scheduling and back-office dashboards.
+- Workflow automation: connections between point-of-sale exports, supplier sheets, invoices and accounting.
+
+You work directly with the founders who design, write and support the software.
+
 ## Pages
 
-- [Home](https://yojilabs.com/): What we build and how we work.
-- [Demos](https://yojilabs.com/demos): One working product (Kitchen Inventory / Pantry) and two scoped concepts.
-- [Kitchen Inventory demo](https://yojilabs.com/demos/kitchen-inventory): Guided walkthrough of the live Pantry app with sample data.
+- [Home](https://yojilabs.com/): The studio, what it builds and how it works.
+- [Pantry](https://yojilabs.com/pantry): Forecasting and ordering software for independent restaurants.
 - [Start a project](https://yojilabs.com/start-a-project): Book a call or send project details.
+- [Request a forecast backtest](https://yojilabs.com/start-a-project/intake?interest=pantry-backtest)
 - [Contact](https://yojilabs.com/contact)
-
-## Services
-
-- Custom software
-- Automation and integrations
-- Operations systems
-- Data and intelligence
+- [Pantry app](https://pantry.yojilabs.com)

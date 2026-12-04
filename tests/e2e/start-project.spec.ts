@@ -3,15 +3,19 @@ import { expect, test } from "@playwright/test";
 test("start project chooser links to both subflows", async ({ page }) => {
   await page.goto("/start-a-project");
 
-  await expect(
-    page.getByRole("heading", { name: "Start your project here." }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Book a Call" }),
-  ).toHaveAttribute("href", "/start-a-project/book");
-  await expect(
-    page.getByRole("link", { name: "Send Project Details" }),
-  ).toHaveAttribute("href", "/start-a-project/intake");
+  await expect(page.getByRole("heading", { level: 1, name: "Start a project" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Book a call" })).toHaveAttribute(
+    "href",
+    "/start-a-project/book",
+  );
+  await expect(page.getByRole("link", { name: "Send project details" })).toHaveAttribute(
+    "href",
+    "/start-a-project/intake",
+  );
+  await expect(page.getByRole("link", { name: "send a short message" })).toHaveAttribute(
+    "href",
+    "/contact",
+  );
 });
 
 test("mock booking flow reaches success state", async ({ page }) => {
@@ -23,7 +27,7 @@ test("mock booking flow reaches success state", async ({ page }) => {
   await page.getByLabel("Business").fill("Yoji Bistro");
   await page.getByRole("button", { name: "Confirm mock booking" }).click();
 
-  await expect(page.getByText("Call booked")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Call booked" })).toBeVisible();
   await expect(
     page.getByText("This is a local placeholder for the real scheduling integration."),
   ).toBeVisible();
@@ -42,26 +46,74 @@ test("project intake form reaches success state and exposes the follow-up action
     .fill("A better start-project funnel plus internal reporting cleanup.");
   await page.getByRole("button", { name: "Send project details" }).click();
 
-  await expect(page.getByText("Details received")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Book a Call" })).toHaveAttribute(
+  await expect(page.getByRole("heading", { name: "Details received" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Book a call" })).toHaveAttribute(
     "href",
     "/start-a-project/book",
   );
-  await expect(page.getByRole("link", { name: "Explore Our Work" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Explore Pantry" })).toHaveAttribute(
     "href",
-    "/demos",
-  );
-  await expect(page.getByRole("link", { name: "View Services" })).toHaveAttribute(
-    "href",
-    "/#services",
+    "/pantry",
   );
 });
 
-test("concept demo cards pre-fill the intake project type", async ({ page }) => {
-  await page.goto("/start-a-project/intake?interest=operations-dashboard");
-  await expect(page.getByLabel("What kind of project is this?")).toHaveValue(
-    "operations-dashboard",
-  );
+test("the backtest request arrives with its project type and copy in place", async ({ page }) => {
+  await page.goto("/start-a-project/intake?interest=pantry-backtest");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Request a free forecast backtest" }),
+  ).toBeVisible();
+  await expect(page.getByLabel("What kind of project is this?")).toHaveValue("pantry-backtest");
+  await expect(page.getByLabel("Tell us about your restaurant and POS")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Request the backtest" })).toBeVisible();
+});
+
+test("the footer backtest link reclassifies an intake form that is already open", async ({
+  page,
+}) => {
+  await page.goto("/start-a-project/intake");
+  const projectType = page.getByLabel("What kind of project is this?");
+  await expect(projectType).toHaveValue("");
+  await page.getByLabel("Name").fill("Dana");
+  await page.getByLabel("Email").fill("dana@example.com");
+  await page.getByLabel("Business").fill("Yoji Bistro");
+
+  // A query-only navigation: same route, so the form stays mounted.
+  await page.getByRole("contentinfo").getByRole("link", { name: "Request a backtest" }).click();
+  await expect(page).toHaveURL(/\/start-a-project\/intake\?interest=pantry-backtest$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Request a free forecast backtest" }),
+  ).toBeVisible();
+
+  await expect(projectType).toHaveValue("pantry-backtest");
+  await expect(page.getByRole("button", { name: "Request the backtest" })).toBeVisible();
+  // What was already typed survives the switch.
+  await expect(page.getByLabel("Name")).toHaveValue("Dana");
+  await expect(page.getByLabel("Tell us about your restaurant and POS")).toBeVisible();
+});
+
+test("an unknown project type falls back to the default", async ({ page }) => {
+  await page.goto("/start-a-project/intake?interest=not-a-real-option");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Send project details" }),
+  ).toBeVisible();
+  await expect(page.getByLabel("What kind of project is this?")).toHaveValue("");
+});
+
+test("contact form validates, then reaches its success state", async ({ page }) => {
+  await page.goto("/contact");
+
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Please share your name.")).toBeVisible();
+  await expect(page.getByLabel("Name")).toHaveAttribute("aria-invalid", "true");
+
+  await page.getByLabel("Name").fill("Dana");
+  await page.getByLabel("Email").fill("dana@example.com");
+  await page.getByLabel("Subject").fill("Receiving log");
+  await page.getByLabel("Message").fill("We track deliveries on a clipboard today.");
+  await page.getByRole("button", { name: "Send message" }).click();
+
+  await expect(page.getByRole("heading", { name: "Message sent" })).toBeVisible();
 });
 
 test("api routes reject bot-fast submissions and never 500 without keys", async ({ request }) => {

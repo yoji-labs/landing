@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { Field, fieldState, FormNotice } from "@/components/forms/Field";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { mockBookingAvailability, submitMockBooking } from "@/lib/mocks/mock-booking";
 import type {
   BookingSubmissionInput,
@@ -91,16 +95,18 @@ export function BookCallMockForm() {
 
   if (submitState === "success" && feedback?.payload) {
     return (
-      <div className="card-surface min-w-0 px-6 py-7 sm:px-7">
-        <p className="text-sm font-semibold text-text-strong">Call booked</p>
-        <div className="mt-5 space-y-4 rounded-[var(--radius-card)] border border-[#D8C08F] bg-surface-soft px-5 py-5">
-          <p className="text-base font-semibold text-text-strong">
+      <div className="grid gap-5">
+        <h2 className="text-2xl">Call booked</h2>
+        <FormNotice>
+          <p className="font-medium text-ink">
             {feedback.payload.dayLabel}, {feedback.payload.dateLabel} at {feedback.payload.slotLabel}
           </p>
-          <p className="text-sm leading-7 text-text-muted">{feedback.message}</p>
-          <button
+          <p>{feedback.message}</p>
+        </FormNotice>
+        <div>
+          <Button
             type="button"
-            className="inline-flex min-h-10 w-full items-center justify-center rounded-[var(--radius-card)] border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition hover:border-accent/35 hover:text-accent sm:w-auto"
+            variant="outline"
             onClick={() => {
               setValues(initialValues);
               setErrors({});
@@ -109,28 +115,25 @@ export function BookCallMockForm() {
             }}
           >
             Book another mock slot
-          </button>
+          </Button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="card-surface min-w-0 px-6 py-7 sm:px-7">
-      <p className="text-sm font-semibold text-text-strong">Mock availability</p>
+    <div className="grid min-w-0 gap-6">
+      <h2 className="text-2xl">Mock availability</h2>
 
-      <div className="mt-5 grid gap-4">
+      <div className="grid gap-5">
         {mockBookingAvailability.map((day) => (
-          <div
-            key={day.id}
-            className="rounded-[var(--radius-card)] border border-border/80 bg-surface-soft px-4 py-4"
-          >
-            <div className="mb-4 flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-              <p className="text-base font-semibold text-text-strong">{day.label}</p>
-              <p className="text-sm text-text-muted">{day.dateLabel}</p>
+          <div key={day.id} className="grid gap-3 border-t border-rule pt-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h3 className="text-lg">{day.label}</h3>
+              <p className="text-sm text-ink-muted">{day.dateLabel}</p>
             </div>
 
-            <div className="flex min-w-0 flex-wrap gap-3">
+            <div className="flex min-w-0 flex-wrap gap-2.5">
               {day.slots.map((slot) => {
                 const isActive = values.slotId === slot.id;
 
@@ -138,11 +141,13 @@ export function BookCallMockForm() {
                   <button
                     key={slot.id}
                     type="button"
-                    className={`min-h-10 w-full rounded-full border px-4 py-2 text-sm font-semibold transition sm:w-auto ${
+                    aria-pressed={isActive}
+                    className={cn(
+                      "min-h-11 rounded-sm border px-4 text-sm font-medium transition-colors max-sm:w-full",
                       isActive
-                        ? "border-accent bg-accent text-white"
-                        : "border-border bg-surface text-text-muted hover:border-accent/35 hover:text-accent"
-                    }`}
+                        ? "border-ink bg-ink text-surface"
+                        : "border-rule bg-surface text-ink hover:border-ink",
+                    )}
                     onClick={() => selectSlot(slot)}
                   >
                     {slot.label}
@@ -155,73 +160,55 @@ export function BookCallMockForm() {
       </div>
 
       {selectedSlot ? (
-        <form className="mt-6 min-w-0 space-y-4 border-t border-border/70 pt-6" onSubmit={handleSubmit} noValidate>
-          <p className="text-sm font-semibold text-text-strong">
-            Selected: {selectedSlot.label}
-          </p>
+        <form className="grid min-w-0 gap-5 border-t border-rule pt-6" onSubmit={handleSubmit} noValidate>
+          <p className="text-[15px] font-medium text-ink">Selected: {selectedSlot.label}</p>
 
-          <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-            <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-              <span>Name</span>
-              <input
+          <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+            <Field id="booking-name" label="Name" error={errors.name}>
+              <Input
+                {...fieldState("booking-name", errors.name)}
+                autoComplete="name"
                 value={values.name}
                 onChange={(event) => updateField("name", event.target.value)}
-                className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
               />
-              {errors.name ? (
-                <span className="block text-xs font-medium text-accent">{errors.name}</span>
-              ) : null}
-            </label>
-
-            <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-              <span>Email</span>
-              <input
+            </Field>
+            <Field id="booking-email" label="Email" error={errors.email}>
+              <Input
+                {...fieldState("booking-email", errors.email)}
                 type="email"
+                autoComplete="email"
                 value={values.email}
                 onChange={(event) => updateField("email", event.target.value)}
-                className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
               />
-              {errors.email ? (
-                <span className="block text-xs font-medium text-accent">{errors.email}</span>
-              ) : null}
-            </label>
+            </Field>
           </div>
 
-          <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-            <span>Business</span>
-            <input
+          <Field id="booking-business" label="Business" error={errors.business}>
+            <Input
+              {...fieldState("booking-business", errors.business)}
+              autoComplete="organization"
               value={values.business}
               onChange={(event) => updateField("business", event.target.value)}
-              className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
             />
-            {errors.business ? (
-              <span className="block text-xs font-medium text-accent">{errors.business}</span>
-            ) : null}
-          </label>
+          </Field>
 
           {submitState === "error" ? (
-            <div className="rounded-[var(--radius-card)] border border-[#D8C08F] bg-surface-soft px-4 py-3 text-sm leading-7 text-accent">
-              {feedback?.message}
-            </div>
+            <FormNotice tone="error">{feedback?.message}</FormNotice>
           ) : null}
 
-          <button
-            type="submit"
-            disabled={submitState === "submitting"}
-            className="inline-flex min-h-10 w-full items-center justify-center rounded-[var(--radius-card)] bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
-          >
-            {submitState === "submitting" ? "Booking..." : "Confirm mock booking"}
-          </button>
+          <div>
+            <Button type="submit" disabled={submitState === "submitting"} className="max-sm:w-full">
+              {submitState === "submitting" ? "Booking" : "Confirm mock booking"}
+            </Button>
+          </div>
         </form>
       ) : (
-        <p className="mt-6 text-sm leading-7 text-text-muted">
+        <p className="text-[15px] leading-relaxed text-ink-muted">
           Select a mock slot to continue into the booking form.
         </p>
       )}
 
-      {errors.slotId ? (
-        <p className="mt-4 text-xs font-medium text-accent">{errors.slotId}</p>
-      ) : null}
+      {errors.slotId ? <p className="text-sm text-destructive">{errors.slotId}</p> : null}
     </div>
   );
 }

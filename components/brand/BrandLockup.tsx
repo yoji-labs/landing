@@ -1,13 +1,14 @@
+import Image from "next/image";
+import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site-config";
 
 interface BrandLockupProps {
   size?: "sm" | "md" | "lg";
   className?: string;
+  /** Extra classes for the wordmark, for places that must resize or drop it. */
+  wordmarkClassName?: string;
+  /** Load the symbol eagerly; set it on the lockup that sits above the fold. */
   priority?: boolean;
-}
-
-function joinClasses(...values: Array<string | undefined | false>) {
-  return values.filter(Boolean).join(" ");
 }
 
 const sizeMap = {
@@ -31,29 +32,35 @@ const sizeMap = {
 export function BrandLockup({
   size = "md",
   className,
+  wordmarkClassName,
   priority = false,
 }: BrandLockupProps) {
-  void priority;
   const config = sizeMap[size];
+  const symbolHeight = Math.round((config.symbolWidth * 294) / 300);
 
   return (
-    <span className={joinClasses("inline-flex items-center", config.gap, className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+    <span className={cn("brand-lockup inline-flex items-center", config.gap, className)}>
+      <Image
         src={siteConfig.brand.symbol}
         alt=""
         width={config.symbolWidth}
-        height={Math.round((config.symbolWidth * 294) / 300)}
+        height={symbolHeight}
+        loading={priority ? "eager" : "lazy"}
+        className="shrink-0"
+        style={{ width: config.symbolWidth, height: symbolHeight }}
       />
       <span
-        className={joinClasses(
-          "font-medium uppercase leading-none text-text-strong",
+        className={cn(
+          "brand-wordmark font-wordmark font-medium whitespace-nowrap uppercase leading-none text-ink",
           config.wordmark,
+          wordmarkClassName,
         )}
-        aria-label="YojiLabs"
+        aria-hidden="true"
       >
         YOJI LABS
       </span>
+      {/* Read as one word; the spaced, uppercase wordmark is for the eye only. */}
+      <span className="sr-only">{siteConfig.name}</span>
     </span>
   );
 }

@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3006;
-const baseURL = `http://127.0.0.1:${PORT}`;
+// PLAYWRIGHT_BASE_URL points the suite at a dev server that is already running.
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
   testDir: "./tests/e2e",

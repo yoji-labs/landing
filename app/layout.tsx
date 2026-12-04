@@ -1,82 +1,65 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Source_Serif_4 } from "next/font/google";
+import { Instrument_Sans, Inter } from "next/font/google";
 import localFont from "next/font/local";
+import { YojiLabsLoaderOverlay } from "@/components/brand/YojiLabsLoaderOverlay";
+import { MotionProvider } from "@/components/motion/Reveal";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-const satoshi = localFont({
-  src: [
-    {
-      path: "./fonts/Satoshi-Variable.woff2",
-      weight: "300 900",
-      style: "normal",
-    },
-    {
-      path: "./fonts/Satoshi-VariableItalic.woff2",
-      weight: "300 900",
-      style: "italic",
-    },
-  ],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const inter = localFont({
-  src: [
-    {
-      path: "./fonts/Inter-Variable.woff2",
-      weight: "100 900",
-      style: "normal",
-    },
-    {
-      path: "./fonts/Inter-VariableItalic.woff2",
-      weight: "100 900",
-      style: "italic",
-    },
-  ],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const sourceSerif = Source_Serif_4({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-editorial",
-  weight: ["400", "500", "600"],
+  weight: ["500", "600", "700"],
+  variable: "--font-instrument-sans",
   display: "swap",
 });
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+// Satoshi sets the "YOJI LABS" wordmark and nothing else.
+const satoshi = localFont({
+  src: "./fonts/Satoshi-Variable.woff2",
+  weight: "300 900",
+  style: "normal",
+  variable: "--font-satoshi",
+  display: "swap",
+});
+
+const defaultTitle = `${siteConfig.name}: ${siteConfig.tagline}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.urls.siteUrl),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: defaultTitle,
     template: siteConfig.titleTemplate,
   },
   applicationName: siteConfig.name,
   keywords: [
-    "custom software",
-    "business automation",
+    "small software studio",
+    "operations software for small businesses",
     "internal tools",
-    "operations systems",
-    "restaurant inventory software",
-    "software agency",
+    "workflow automation",
+    "restaurant forecasting software",
+    "restaurant ordering software",
+    "Pantry by YojiLabs",
   ],
   description: siteConfig.description,
-  alternates: {
-    canonical: siteConfig.urls.canonicalUrl,
-  },
   openGraph: {
     type: "website",
     url: siteConfig.urls.canonicalUrl,
-    title: siteConfig.name,
+    title: defaultTitle,
     description: siteConfig.description,
     siteName: siteConfig.name,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
+    title: defaultTitle,
     description: siteConfig.description,
   },
   robots: {
@@ -90,19 +73,29 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F1E6CC",
+  themeColor: "#F5F2E9",
   colorScheme: "light",
 };
+
+// Scroll motion starts some blocks hidden; without scripts they must simply show.
+const noScriptStyles =
+  '[data-motion]{opacity:1!important}[data-motion="rise"],[data-motion="grow"]{transform:none!important}[data-motion="thread"]{background-color:#fcf2da!important;box-shadow:inset 3px 0 0 #edb34e!important}';
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${satoshi.variable} ${inter.variable} ${sourceSerif.variable} h-full antialiased`}
+      // Tells Next the smooth scrolling is deliberate, so it can switch it off during route changes.
+      data-scroll-behavior="smooth"
+      className={`${instrumentSans.variable} ${inter.variable} ${satoshi.variable}`}
     >
-      <body className="min-h-full flex flex-col">
+      <body>
+        <YojiLabsLoaderOverlay />
+        <noscript>
+          <style>{noScriptStyles}</style>
+        </noscript>
         <OrganizationJsonLd />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

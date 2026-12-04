@@ -10,7 +10,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-strong);
+  color: var(--ink);
+}
+
+/* The page-load entrance: the wordmark follows the mark and both have landed before
+   the overlay's minimum time is up. */
+.intro {
+  --loader-duration: 780ms;
+  --loader-delay-wordmark: 420ms;
+  --loader-wordmark-duration: 340ms;
 }
 
 .sm {
@@ -55,23 +63,11 @@
   overflow: visible;
 }
 
-.orange {
-  opacity: 0;
-  transform-origin: 36% 48%;
-  animation: orange-enter var(--loader-duration) var(--loader-ease) forwards;
-}
-
-.gold {
-  opacity: 0;
-  transform-origin: 72% 58%;
-  animation: gold-enter var(--loader-duration) var(--loader-ease) forwards;
-}
-
 .wordmark {
   opacity: 0;
   transform: translateY(5px);
-  color: var(--text-strong);
-  font-family: var(--font-body-family);
+  color: var(--ink);
+  font-family: var(--font-brand);
   font-size: var(--loader-wordmark-size);
   font-weight: 700;
   letter-spacing: 0.46em;
@@ -86,47 +82,29 @@
   gap: 0;
 }
 
-.loop .orange,
-.loop .gold {
-  animation-iteration-count: infinite;
+/* ---------- Page-load overlay ---------- */
+
+/* Hidden unless the inline script in YojiLabsLoaderOverlay sets data-state, so it
+   can never cover the page without scripts. It never takes pointer events. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  place-items: center;
+  background-color: var(--oat);
+  pointer-events: none;
 }
 
-.loop .markWrap {
-  animation-name: mark-loop;
-  animation-iteration-count: infinite;
+/* If the script never gets to end it, the fade still starts at the cap. */
+.overlay[data-state="play"] {
+  display: grid;
+  animation: overlay-leave var(--intro-fade) ease var(--intro-cap) forwards;
 }
 
-.loop .wordmark {
-  animation-iteration-count: infinite;
-  animation-duration: calc(var(--loader-duration) + 160ms);
-}
-
-.loop .orange {
-  animation-name: orange-loop;
-}
-
-.loop .gold {
-  animation-name: gold-loop;
-}
-
-.loop .wordmark {
-  animation-name: wordmark-loop;
-}
-
-@keyframes orange-enter {
-  0% {
-    opacity: 0;
-    transform: translate3d(-4px, 6px, 0) scale(0.94);
-  }
-
-  35% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+.overlay[data-state="leave"] {
+  display: grid;
+  animation: overlay-leave var(--intro-fade) ease forwards;
 }
 
 @keyframes mark-enter {
@@ -145,36 +123,6 @@
   }
 }
 
-@keyframes gold-enter {
-  0%,
-  26% {
-    opacity: 0;
-    transform: translate3d(-10px, 0, 0) scale(0.92);
-  }
-
-  55% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes mark-loop {
-  0%,
-  100% {
-    opacity: 0.94;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  45% {
-    opacity: 1;
-    transform: translate3d(-2px, 2px, 0) scale(0.985);
-  }
-}
-
 @keyframes wordmark-enter {
   0% {
     opacity: 0;
@@ -187,55 +135,20 @@
   }
 }
 
-@keyframes orange-loop {
-  0%,
-  100% {
-    opacity: 0.94;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  40% {
-    opacity: 1;
-    transform: translate3d(-3px, 3px, 0) scale(0.97);
-  }
-}
-
-@keyframes gold-loop {
-  0%,
-  18%,
-  100% {
-    opacity: 0.92;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  55% {
-    opacity: 1;
-    transform: translate3d(-6px, 0, 0) scale(0.95);
-  }
-}
-
-@keyframes wordmark-loop {
-  0%,
-  100% {
-    opacity: 0.94;
-    transform: translateY(0);
-  }
-
-  45% {
-    opacity: 1;
-    transform: translateY(1px);
+@keyframes overlay-leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none !important;
+  }
+
   .markWrap,
-  .orange,
-  .gold,
-  .wordmark,
-  .loop .markWrap,
-  .loop .orange,
-  .loop .gold,
-  .loop .wordmark {
+  .wordmark {
     animation: none;
     opacity: 1;
     transform: none;

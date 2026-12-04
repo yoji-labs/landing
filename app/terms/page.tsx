@@ -1,19 +1,20 @@
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { LandingHeader } from "@/components/landing/LandingHeader";
+import type { Metadata } from "next";
 import { LegalPlaceholder } from "@/components/routes/LegalPlaceholder";
+import { RoutePage } from "@/components/routes/RoutePage";
+import { routes } from "@/content/site-content";
+
+export const metadata: Metadata = {
+  title: "Terms",
+  alternates: { canonical: routes.terms },
+};
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <LandingHeader />
-      <main>
-        <LegalPlaceholder
-          eyebrow="Terms"
-          title="Terms are being prepared."
-          description="This placeholder page keeps the footer link structure intact while the full terms content is still being drafted for production."
-        />
-      </main>
-      <LandingFooter />
-    </div>
+    <RoutePage
+      title="Terms are being prepared."
+      lead="The terms for this site and for working with YojiLabs are being drafted."
+    >
+      <LegalPlaceholder topic="Terms" />
+    </RoutePage>
   );
 }

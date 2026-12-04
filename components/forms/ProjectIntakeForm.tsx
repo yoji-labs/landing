@@ -3,24 +3,17 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
+import { cn } from "@/lib/utils";
+import { Field, fieldState, FormNotice } from "@/components/forms/Field";
 import { HoneypotField } from "@/components/forms/HoneypotField";
 import { TurnstileWidget } from "@/components/forms/TurnstileWidget";
-import { demoContent } from "@/content/demo-content";
-import { siteContent } from "@/content/site-content";
+import { Button } from "@/components/ui/button";
+import { fieldClassName, Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { BACKTEST_INTEREST, intakeInterests, routes } from "@/content/site-content";
 import { validateProjectIntake, type FieldErrors } from "@/lib/forms/schema";
 import { submitProjectIntake } from "@/lib/forms/submit";
 import type { ProjectIntakeFormInput } from "@/types/site";
-
-const interestOptions = [
-  { value: "", label: "Not sure yet" },
-  ...demoContent.map((demo) => ({ value: demo.id, label: demo.title })),
-  { value: "website", label: "Website" },
-  { value: "call", label: "Just want to talk it through" },
-  { value: "automation", label: "Automation / integrations" },
-  { value: "other", label: "Something else" },
-];
-
-
 
 type IntakeErrors = FieldErrors<ProjectIntakeFormInput>;
 
@@ -31,12 +24,17 @@ const initialValues: ProjectIntakeFormInput = {
   projectNeeds: "",
 };
 
+/** The project type a link asked for, e.g. ?interest=pantry-backtest; anything unknown is none. */
+function interestFromQuery(value: string | null) {
+  return intakeInterests.some((option) => option.value === value) ? (value ?? "") : "";
+}
+
 export function ProjectIntakeForm() {
-  // Pre-selected interest, e.g. from a concept demo card's ?interest= link.
-  const initialInterest = useSearchParams().get("interest");
-  const [interest, setInterest] = useState(
-    interestOptions.some((option) => option.value === initialInterest) ? (initialInterest ?? "") : "",
-  );
+  const queryInterest = interestFromQuery(useSearchParams().get("interest"));
+  const [interest, setInterest] = useState(queryInterest);
+  // A link to this same route with another ?interest keeps the form mounted, so the
+  // project type has to follow the query; what the visitor has typed stays put.
+  const [syncedQueryInterest, setSyncedQueryInterest] = useState(queryInterest);
   const [honeypot, setHoneypot] = useState("");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [startedAt] = useState(() => Date.now());
@@ -47,6 +45,17 @@ export function ProjectIntakeForm() {
     "idle",
   );
   const [feedback, setFeedback] = useState("");
+  const isBacktest = interest === BACKTEST_INTEREST;
+
+  if (queryInterest !== syncedQueryInterest) {
+    setSyncedQueryInterest(queryInterest);
+    setInterest(queryInterest);
+    // Arriving by such a link after sending one request starts a new one.
+    if (submitState === "success") {
+      setSubmitState("idle");
+      setFeedback("");
+    }
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -97,110 +106,94 @@ export function ProjectIntakeForm() {
 
   if (submitState === "success") {
     return (
-      <div className="card-surface min-w-0 px-6 py-7 sm:px-7">
-        <p className="text-base font-semibold text-text-strong">Details received</p>
-        <p className="mt-4 text-sm leading-7 text-text-muted">{feedback}</p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Link
-            href={siteContent.routeMap.startProjectBook}
-            className="inline-flex min-h-10 w-full items-center justify-center rounded-[var(--radius-card)] bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent/90 sm:w-auto"
-          >
-            {siteContent.sharedLabels.bookCall}
-          </Link>
-          <Link
-            href={siteContent.routeMap.demos}
-            className="inline-flex min-h-10 w-full items-center justify-center rounded-[var(--radius-card)] border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground transition hover:border-accent/35 hover:text-accent sm:w-auto"
-          >
-            {siteContent.sharedLabels.exploreDemos}
-          </Link>
-          <Link
-            href={siteContent.routeMap.servicesAnchor}
-            className="inline-flex min-h-10 w-full items-center justify-center rounded-[var(--radius-card)] border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground transition hover:border-accent/35 hover:text-accent sm:w-auto"
-          >
-            {siteContent.sharedLabels.viewServices}
-          </Link>
+      <div className="grid gap-5">
+        <h2 className="text-2xl">Details received</h2>
+        <FormNotice>{feedback}</FormNotice>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild className="max-sm:w-full">
+            <Link href={routes.startProjectBook}>Book a call</Link>
+          </Button>
+          <Button asChild variant="outline" className="max-sm:w-full">
+            <Link href={routes.pantry}>Explore Pantry</Link>
+          </Button>
         </div>
       </div>
     );
   }
 
   return (
-    <form className="card-surface relative min-w-0 space-y-4 px-6 py-7 sm:px-7" onSubmit={handleSubmit} noValidate>
+    <form className="relative grid min-w-0 gap-5" onSubmit={handleSubmit} noValidate>
       <HoneypotField value={honeypot} onChange={setHoneypot} />
-      <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-        <span>Name</span>
-        <input
-          value={values.name}
-          onChange={(event) => updateField("name", event.target.value)}
-          className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
-        />
-        {errors.name ? <span className="block text-xs font-medium text-accent">{errors.name}</span> : null}
-      </label>
+      <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+        <Field id="intake-name" label="Name" error={errors.name}>
+          <Input
+            {...fieldState("intake-name", errors.name)}
+            autoComplete="name"
+            value={values.name}
+            onChange={(event) => updateField("name", event.target.value)}
+          />
+        </Field>
+        <Field id="intake-email" label="Email" error={errors.email}>
+          <Input
+            {...fieldState("intake-email", errors.email)}
+            type="email"
+            autoComplete="email"
+            value={values.email}
+            onChange={(event) => updateField("email", event.target.value)}
+          />
+        </Field>
+      </div>
 
-      <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-        <span>Email</span>
-        <input
-          type="email"
-          value={values.email}
-          onChange={(event) => updateField("email", event.target.value)}
-          className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
-        />
-        {errors.email ? <span className="block text-xs font-medium text-accent">{errors.email}</span> : null}
-      </label>
-
-      <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-        <span>Business</span>
-        <input
+      <Field id="intake-business" label="Business" error={errors.business}>
+        <Input
+          {...fieldState("intake-business", errors.business)}
+          autoComplete="organization"
           value={values.business}
           onChange={(event) => updateField("business", event.target.value)}
-          className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
         />
-        {errors.business ? <span className="block text-xs font-medium text-accent">{errors.business}</span> : null}
-      </label>
+      </Field>
 
-      <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-        <span>What kind of project is this?</span>
+      <Field id="intake-interest" label="What kind of project is this?">
         <select
+          id="intake-interest"
           value={interest}
           onChange={(event) => setInterest(event.target.value)}
-          className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
+          className={cn(fieldClassName, "h-11.5")}
         >
-          {interestOptions.map((option) => (
+          {intakeInterests.map((option) => (
             <option key={option.value || "none"} value={option.value}>
               {option.label}
             </option>
           ))}
         </select>
-      </label>
+      </Field>
 
-      <label className="block min-w-0 space-y-2 text-sm font-medium text-text-strong">
-        <span>What do you need built?</span>
-        <textarea
+      <Field
+        id="intake-needs"
+        label={isBacktest ? "Tell us about your restaurant and POS" : "What do you need built?"}
+        error={errors.projectNeeds}
+      >
+        <Textarea
+          {...fieldState("intake-needs", errors.projectNeeds)}
+          rows={7}
           value={values.projectNeeds}
           onChange={(event) => updateField("projectNeeds", event.target.value)}
-          rows={6}
-          className="min-h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition focus:border-accent"
         />
-        {errors.projectNeeds ? (
-          <span className="block text-xs font-medium text-accent">{errors.projectNeeds}</span>
-        ) : null}
-      </label>
+      </Field>
 
-      {submitState === "error" ? (
-        <div className="rounded-[var(--radius-card)] border border-[#D8C08F] bg-surface-soft px-4 py-3 text-sm leading-7 text-accent">
-          {feedback}
-        </div>
-      ) : null}
+      {submitState === "error" ? <FormNotice tone="error">{feedback}</FormNotice> : null}
 
       <TurnstileWidget onToken={handleToken} />
 
-      <button
-        type="submit"
-        disabled={submitState === "submitting"}
-        className="inline-flex min-h-10 w-full items-center justify-center rounded-[var(--radius-card)] bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
-      >
-        {submitState === "submitting" ? "Sending..." : "Send project details"}
-      </button>
+      <div>
+        <Button type="submit" disabled={submitState === "submitting"} className="max-sm:w-full">
+          {submitState === "submitting"
+            ? "Sending"
+            : isBacktest
+              ? "Request the backtest"
+              : "Send project details"}
+        </Button>
+      </div>
     </form>
   );
 }
