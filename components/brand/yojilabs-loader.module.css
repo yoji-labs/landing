@@ -13,11 +13,12 @@
   color: var(--ink);
 }
 
-/* The page-load entrance runs on a shorter clock than the standalone loader. */
+/* The page-load entrance: the wordmark follows the mark and both have landed before
+   the overlay's minimum time is up. */
 .intro {
-  --loader-duration: 420ms;
-  --loader-delay-wordmark: 140ms;
-  --loader-wordmark-duration: 300ms;
+  --loader-duration: 780ms;
+  --loader-delay-wordmark: 420ms;
+  --loader-wordmark-duration: 340ms;
 }
 
 .sm {

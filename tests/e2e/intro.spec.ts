@@ -40,7 +40,7 @@ async function recordIntro(page: Page) {
 const introLog = (page: Page) =>
   page.evaluate(() => (window as unknown as { __intro: IntroLog }).__intro);
 
-test("the first load of a session plays the brand entrance once, in under 0.8s", async ({
+test("the first load of a session plays the brand entrance once and is gone by 1.4s", async ({
   page,
 }) => {
   await recordIntro(page);
@@ -59,7 +59,7 @@ test("the first load of a session plays the brand entrance once, in under 0.8s",
   expect(states.at(-1)).toBe("done");
   expect(states.filter((state) => state === "play")).toHaveLength(1);
 
-  // Mark, wordmark and the overlay's own fade: each runs once and is over by 0.8s.
+  // Mark, wordmark and the overlay's own fade: each runs once and is over by 1.4s.
   expect(log.animations.map((animation) => animation.name).sort()).toEqual(
     expect.arrayContaining([
       expect.stringContaining("mark-enter"),
@@ -67,9 +67,13 @@ test("the first load of a session plays the brand entrance once, in under 0.8s",
       expect.stringContaining("wordmark-enter"),
     ]),
   );
+  // It stays up long enough to register: about a second from start to hidden.
+  const shownFor = log.states.at(-1)!.at - log.states[0].at;
+  expect(shownFor).toBeGreaterThanOrEqual(1000);
+
   for (const animation of log.animations) {
     expect(animation.iterations).toBe(1);
-    expect(animation.endsAt).toBeLessThanOrEqual(800);
+    expect(animation.endsAt).toBeLessThanOrEqual(1400);
   }
 
   expect(await page.evaluate((key) => sessionStorage.getItem(key), SESSION_FLAG)).toBe("1");

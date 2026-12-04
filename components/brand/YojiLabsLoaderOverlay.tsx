@@ -7,11 +7,11 @@ export const INTRO_STORAGE_KEY = "yojilabs:intro-seen";
 
 /** Milliseconds. The overlay is gone at most CAP + FADE after it appears. */
 const INTRO_TIMING = {
-  /** Long enough for the mark and wordmark to land. */
-  min: 460,
+  /** Long enough for the mark and wordmark to land and be noticed. */
+  min: 900,
   /** The fade starts no later than this, whatever the page is doing. */
-  cap: 600,
-  fade: 180,
+  cap: 1100,
+  fade: 250,
 } as const;
 
 // Runs while the document is still being parsed, so the decision is made before the
