@@ -1,0 +1,155 @@
+.root {
+  --loader-duration: 820ms;
+  --loader-delay-wordmark: 300ms;
+  --loader-wordmark-duration: 680ms;
+  --loader-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --loader-mark-width: 3.5rem;
+  --loader-wordmark-size: 0.84rem;
+  --loader-gap: 0.95rem;
+  --loader-scale: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+/* The page-load entrance runs on a shorter clock than the standalone loader. */
+.intro {
+  --loader-duration: 420ms;
+  --loader-delay-wordmark: 140ms;
+  --loader-wordmark-duration: 300ms;
+}
+
+.sm {
+  --loader-mark-width: 2.5rem;
+  --loader-wordmark-size: 0.66rem;
+  --loader-gap: 0.72rem;
+}
+
+.md {
+  --loader-mark-width: 3.5rem;
+  --loader-wordmark-size: 0.84rem;
+  --loader-gap: 0.95rem;
+}
+
+.lg {
+  --loader-mark-width: 4.5rem;
+  --loader-wordmark-size: 1rem;
+  --loader-gap: 1.1rem;
+}
+
+.frame {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--loader-gap);
+  transform: scale(var(--loader-scale));
+  transform-origin: center;
+}
+
+.markWrap {
+  position: relative;
+  width: var(--loader-mark-width);
+  flex: 0 0 auto;
+  opacity: 0;
+  transform: translate3d(-4px, 4px, 0) scale(0.96);
+  animation: mark-enter var(--loader-duration) var(--loader-ease) forwards;
+}
+
+.mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wordmark {
+  opacity: 0;
+  transform: translateY(5px);
+  color: var(--ink);
+  font-family: var(--font-brand);
+  font-size: var(--loader-wordmark-size);
+  font-weight: 700;
+  letter-spacing: 0.46em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation:
+    wordmark-enter var(--loader-wordmark-duration) var(--loader-ease)
+      var(--loader-delay-wordmark) forwards;
+}
+
+.markOnly {
+  gap: 0;
+}
+
+/* ---------- Page-load overlay ---------- */
+
+/* Hidden unless the inline script in YojiLabsLoaderOverlay sets data-state, so it
+   can never cover the page without scripts. It never takes pointer events. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  place-items: center;
+  background-color: var(--oat);
+  pointer-events: none;
+}
+
+/* If the script never gets to end it, the fade still starts at the cap. */
+.overlay[data-state="play"] {
+  display: grid;
+  animation: overlay-leave var(--intro-fade) ease var(--intro-cap) forwards;
+}
+
+.overlay[data-state="leave"] {
+  display: grid;
+  animation: overlay-leave var(--intro-fade) ease forwards;
+}
+
+@keyframes mark-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-4px, 4px, 0) scale(0.96);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes wordmark-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlay-leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none !important;
+  }
+
+  .markWrap,
+  .wordmark {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

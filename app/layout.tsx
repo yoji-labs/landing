@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Inter } from "next/font/google";
 import localFont from "next/font/local";
+import { YojiLabsLoaderOverlay } from "@/components/brand/YojiLabsLoaderOverlay";
 import { MotionProvider } from "@/components/motion/Reveal";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${instrumentSans.variable} ${inter.variable} ${satoshi.variable}`}
     >
       <body>
+        <YojiLabsLoaderOverlay />
         <noscript>
           <style>{noScriptStyles}</style>
         </noscript>
