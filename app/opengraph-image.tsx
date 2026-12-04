@@ -12,12 +12,15 @@ const AMBER = "#EDB34E";
 const INK = "#302B25";
 const INK_MUTED = "#6D685E";
 
-// Satori can't read woff2 or variable fonts, so the card uses the static
-// Instrument Sans SemiBold TTF (SIL Open Font License, see app/fonts).
+// Satori can't read woff2 or variable fonts, so the card uses static TTFs: Instrument
+// Sans SemiBold for the copy and Satoshi Bold for the wordmark (licenses in app/fonts).
 export default async function OpenGraphImage() {
-  const instrumentSans = await readFile(
-    join(process.cwd(), "app/fonts/InstrumentSans-SemiBold.ttf"),
-  );
+  const [instrumentSans, satoshiBold, symbol] = await Promise.all([
+    readFile(join(process.cwd(), "app/fonts/InstrumentSans-SemiBold.ttf")),
+    readFile(join(process.cwd(), "app/fonts/Satoshi-Bold.ttf")),
+    readFile(join(process.cwd(), "public", siteConfig.brand.symbol)),
+  ]);
+  const symbolSrc = `data:image/png;base64,${symbol.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -40,7 +43,20 @@ export default async function OpenGraphImage() {
             padding: "64px 56px 64px 72px",
           }}
         >
-          <div style={{ display: "flex", fontSize: 34, letterSpacing: -0.7 }}>{siteConfig.name}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+            <img src={symbolSrc} alt="" width={50} height={49} />
+            <div
+              style={{
+                display: "flex",
+                fontFamily: "Satoshi",
+                fontSize: 30,
+                fontWeight: 700,
+                letterSpacing: 13,
+              }}
+            >
+              YOJI LABS
+            </div>
+          </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
             <div style={{ display: "flex", fontSize: 62, lineHeight: 1.04, letterSpacing: -2.2 }}>
               Operations software for small businesses, built by the people you talk to.
@@ -70,7 +86,10 @@ export default async function OpenGraphImage() {
     ),
     {
       ...size,
-      fonts: [{ name: "Instrument Sans", data: instrumentSans, weight: 600, style: "normal" }],
+      fonts: [
+        { name: "Instrument Sans", data: instrumentSans, weight: 600, style: "normal" },
+        { name: "Satoshi", data: satoshiBold, weight: 700, style: "normal" },
+      ],
     },
   );
 }

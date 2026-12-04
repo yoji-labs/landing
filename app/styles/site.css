@@ -18,20 +18,8 @@
   gap: 24px;
 }
 
-.brand-group { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  min-height: 44px;
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.brand img { width: 26px; height: 26px; object-fit: contain; }
+.brand-group { display: inline-flex; flex-shrink: 0; align-items: center; gap: 14px; min-height: 44px; }
+.brand { display: inline-flex; flex-shrink: 0; align-items: center; min-height: 44px; }
 .brand-divider { color: var(--ink-muted); opacity: 0.55; font-size: 18px; user-select: none; }
 .brand-product { font-family: var(--font-display); font-size: 19px; font-weight: 500; letter-spacing: -0.02em; }
 
@@ -351,6 +339,11 @@
   .backtest-actions { justify-content: flex-start; }
 }
 
+/* Small tablets: the one-row header needs tighter link spacing to fit. */
+@media (max-width: 760px) {
+  .nav-links, .nav-link-group { gap: 18px; }
+}
+
 @media (max-width: 640px) {
   .nav-bar {
     display: grid;
@@ -362,8 +355,7 @@
   }
 
   .brand, .brand-group { grid-area: brand; }
-  .brand-group { gap: 7px; }
-  .brand-group .brand { gap: 8px; }
+  .brand-group { gap: 8px; }
   .nav-cta { grid-area: cta; }
   .nav-links { display: contents; }
   .nav-link-group { grid-area: links; gap: 24px; padding-top: 2px; border-top: 1px solid var(--rule); }
@@ -399,18 +391,7 @@
   .route-intro p { font-size: 17px; }
 }
 
-/* On the narrowest phones the Pantry header keeps the symbol and product name;
-   the studio wordmark stays available to assistive tech. */
 @media (max-width: 380px) {
   .nav-link-group { gap: 14px; }
   .nav-link { font-size: 14px; white-space: nowrap; }
-
-  .brand-group .brand span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 }

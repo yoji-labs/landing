@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { MotionProvider } from "@/components/motion/Reveal";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
@@ -16,6 +17,15 @@ const instrumentSans = Instrument_Sans({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+// Satoshi sets the "YOJI LABS" wordmark and nothing else.
+const satoshi = localFont({
+  src: "./fonts/Satoshi-Variable.woff2",
+  weight: "300 900",
+  style: "normal",
+  variable: "--font-satoshi",
   display: "swap",
 });
 
@@ -72,7 +82,12 @@ const noScriptStyles =
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${instrumentSans.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      // Tells Next the smooth scrolling is deliberate, so it can switch it off during route changes.
+      data-scroll-behavior="smooth"
+      className={`${instrumentSans.variable} ${inter.variable} ${satoshi.variable}`}
+    >
       <body>
         <noscript>
           <style>{noScriptStyles}</style>

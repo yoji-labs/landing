@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 import { Button } from "@/components/ui/button";
 import { pantryAppUrl, routes } from "@/content/site-content";
-import { siteConfig } from "@/lib/site-config";
 
 interface SiteHeaderProps {
   /** The Pantry page carries its own name and in-page links; every other page uses the studio set. */
@@ -33,8 +32,17 @@ export function SiteHeader({ variant = "studio" }: SiteHeaderProps) {
 
   const brand = (
     <Link className="brand" href={routes.home}>
-      <Image src={siteConfig.brand.symbol} alt="" width={26} height={26} priority />
-      <span>{siteConfig.name}</span>
+      <BrandLockup
+        size="lg"
+        priority
+        className="max-sm:gap-3"
+        wordmarkClassName={
+          variant === "pantry"
+            ? // Beside the product name and its button there is only room for the symbol.
+              "max-[959px]:hidden"
+            : "max-sm:text-[clamp(11px,3.6vw,1.12rem)]"
+        }
+      />
     </Link>
   );
 
