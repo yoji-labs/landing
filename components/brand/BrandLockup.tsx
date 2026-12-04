@@ -36,6 +36,7 @@ export function BrandLockup({
   priority = false,
 }: BrandLockupProps) {
   const config = sizeMap[size];
+  const symbolHeight = Math.round((config.symbolWidth * 294) / 300);
 
   return (
     <span className={cn("brand-lockup inline-flex items-center", config.gap, className)}>
@@ -43,10 +44,10 @@ export function BrandLockup({
         src={siteConfig.brand.symbol}
         alt=""
         width={config.symbolWidth}
-        height={Math.round((config.symbolWidth * 294) / 300)}
+        height={symbolHeight}
         loading={priority ? "eager" : "lazy"}
         className="shrink-0"
-        style={{ width: config.symbolWidth, height: "auto" }}
+        style={{ width: config.symbolWidth, height: symbolHeight }}
       />
       <span
         className={cn(
