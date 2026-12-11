@@ -50,16 +50,14 @@ test("the social card renders", async ({ request }) => {
   expect(response.headers()["content-type"]).toContain("image/png");
 });
 
-test("privacy and terms placeholder routes render", async ({ page }) => {
+test("privacy and terms routes name the legal entity", async ({ page }) => {
   await page.goto("/privacy");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Privacy details are being finalized." }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Privacy policy" })).toBeVisible();
+  await expect(page.getByText("Yoji Labs LLC, a North Carolina limited liability company")).toBeVisible();
 
   await page.goto("/terms");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Terms are being prepared." }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Terms of use" })).toBeVisible();
+  await expect(page.getByText("North Carolina law governs these terms")).toBeVisible();
 });
 
 const footerColumns = {
